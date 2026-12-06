@@ -1,0 +1,153 @@
+
+undefined4 FUN_140001ef0(int param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  byte bVar1;
+  bool bVar2;
+  byte *pbVar3;
+  int iVar4;
+  FILE *_File;
+  char *pcVar5;
+  size_t sVar6;
+  int *piVar7;
+  FILE *_File_00;
+  undefined8 uVar8;
+  ulonglong uVar9;
+  undefined4 uVar10;
+  uint uVar11;
+  uint uVar12;
+  byte *local_d0;
+  int local_c8;
+  byte bStack_c4;
+  byte bStack_c3;
+  undefined1 uStack_c2;
+  int iStack_c1;
+  undefined3 uStack_bd;
+  
+  FUN_140001590();
+  if (param_1 == 1) {
+    uVar12 = 0;
+    bVar2 = false;
+    puts("Vending machine ready.");
+LAB_140001f40:
+    _File = (FILE *)__acrt_iob_func(0);
+    pcVar5 = fgets((char *)&local_c8,0x80,_File);
+    if (pcVar5 != (char *)0x0) {
+      pcVar5 = strchr((char *)&local_c8,10);
+      if (pcVar5 != (char *)0x0) {
+LAB_140001f77:
+        sVar6 = strcspn((char *)&local_c8,"\r\n");
+        *(undefined1 *)((longlong)&local_c8 + sVar6) = 0;
+        if ((local_c8 == 0x6e696f63) && ((bStack_c4 & 0xdf) == 0)) {
+          if (bStack_c4 != 0) {
+            piVar7 = _errno();
+            *piVar7 = 0;
+            uVar11 = strtol((char *)&bStack_c3,(char **)&local_d0,10);
+            if ((local_d0 != &bStack_c3) && (piVar7 = _errno(), *piVar7 != 0x22)) {
+              while( true ) {
+                pbVar3 = local_d0;
+                bVar1 = *local_d0;
+                iVar4 = isspace((uint)bVar1);
+                if (iVar4 == 0) break;
+                local_d0 = pbVar3 + 1;
+              }
+              if ((bVar1 == 0) && ((!(uVar11 != 0x32 && uVar11 != 100) || (uVar11 == 200)))) {
+                if ((int)(0x7fffffff - uVar11) < (int)uVar12) {
+                  puts("Credit limit reached.");
+                }
+                else {
+                  uVar12 = uVar12 + uVar11;
+                  bVar2 = true;
+                  FUN_140001dc0("Accepted %d. Credit: %d.\n",(ulonglong)uVar11,(ulonglong)uVar12,
+                                param_4);
+                }
+                goto LAB_140001f40;
+              }
+            }
+          }
+          puts("Invalid coin. Use 50, 100 or 200.");
+          goto LAB_140001f40;
+        }
+        if (CONCAT17((undefined1)iStack_c1,
+                     CONCAT16(uStack_c2,CONCAT15(bStack_c3,CONCAT14(bStack_c4,local_c8)))) ==
+            0x74207463656c6573) {
+          pcVar5 = "tea";
+          uVar8 = 0x96;
+          if (iStack_c1 != 0x616574) goto LAB_140001fa2;
+        }
+        else {
+LAB_140001fa2:
+          if ((CONCAT17((undefined1)iStack_c1,
+                        CONCAT16(uStack_c2,CONCAT15(bStack_c3,CONCAT14(bStack_c4,local_c8)))) !=
+               0x63207463656c6573) ||
+             (CONCAT35(uStack_bd,CONCAT41(iStack_c1,uStack_c2)) != 0x656566666f6320)) {
+            if ((local_c8 == 0x74617473) &&
+               (CONCAT13(uStack_c2,CONCAT12(bStack_c3,CONCAT11(bStack_c4,0x74))) == 0x737574)) {
+              if (bVar2) {
+                FUN_140001dc0("State: CREDITED; credit: %d\n",(ulonglong)uVar12,_File,param_4);
+              }
+              else {
+                puts("State: IDLE; credit: 0");
+              }
+            }
+            else if ((local_c8 == 0x636e6163) &&
+                    (CONCAT13(uStack_c2,CONCAT12(bStack_c3,CONCAT11(bStack_c4,99))) == 0x6c6563)) {
+              if (bVar2) {
+                uVar9 = (ulonglong)uVar12;
+                uVar12 = 0;
+                bVar2 = false;
+                FUN_140001dc0("Refunded %d.\n",uVar9,_File,param_4);
+              }
+              else {
+                puts("Nothing to refund.");
+              }
+            }
+            else {
+              iVar4 = strcmp((char *)&local_c8,"quit");
+              if (iVar4 == 0) {
+                puts("Goodbye.");
+                return 0;
+              }
+              puts("Unknown command.");
+            }
+            goto LAB_140001f40;
+          }
+          pcVar5 = "coffee";
+          uVar8 = 200;
+        }
+        if (bVar2) {
+          if ((int)uVar12 < (int)uVar8) {
+            FUN_140001dc0("Not enough credit. Price: %d. Credit: %d.\n",uVar8,(ulonglong)uVar12,
+                          param_4);
+          }
+          else {
+            uVar11 = uVar12 - (int)uVar8;
+            bVar2 = false;
+            uVar12 = 0;
+            FUN_140001dc0("Dispensing %s. Change: %d.\n",pcVar5,(ulonglong)uVar11,param_4);
+          }
+        }
+        else {
+          puts("Insert coins first.");
+        }
+        goto LAB_140001f40;
+      }
+      _File_00 = (FILE *)__acrt_iob_func(0);
+      iVar4 = feof(_File_00);
+      if (iVar4 != 0) goto LAB_140001f77;
+      do {
+        iVar4 = getchar();
+        if (iVar4 == 10) break;
+      } while (iVar4 != -1);
+      puts("Command too long.");
+      goto LAB_140001f40;
+    }
+    uVar10 = 0;
+  }
+  else {
+    uVar10 = 2;
+    FUN_140001dc0("Usage: %s\n",*param_2,param_3,param_4);
+  }
+  return uVar10;
+}
+

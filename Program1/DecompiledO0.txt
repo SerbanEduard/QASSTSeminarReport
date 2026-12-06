@@ -1,0 +1,89 @@
+
+longlong count_letters(longlong param_1,longlong param_2)
+
+{
+  longlong *plVar1;
+  byte local_19;
+  longlong local_18;
+  longlong local_10;
+  
+  local_10 = 0;
+  for (local_18 = 0; *(char *)(local_18 + param_1) != '\0'; local_18 = local_18 + 1) {
+    local_19 = *(byte *)(local_18 + param_1);
+    if ((0x40 < local_19) && (local_19 < 0x5b)) {
+      local_19 = local_19 + 0x20;
+    }
+    if ((0x60 < local_19) && (local_19 < 0x7b)) {
+      plVar1 = (longlong *)(param_2 + (ulonglong)local_19 * 8 + -0x308);
+      *plVar1 = *plVar1 + 1;
+      local_10 = local_10 + 1;
+    }
+  }
+  return local_10;
+}
+
+
+undefined4 find_most_frequent(longlong param_1)
+
+{
+  ulonglong local_20;
+  undefined4 local_14;
+  ulonglong local_10;
+  
+  local_10 = 0;
+  local_14 = 0xffffffff;
+  for (local_20 = 0; local_20 < 0x1a; local_20 = local_20 + 1) {
+    if (local_10 < *(ulonglong *)(param_1 + local_20 * 8)) {
+      local_10 = *(ulonglong *)(param_1 + local_20 * 8);
+      local_14 = (undefined4)local_20;
+    }
+  }
+  return local_14;
+}
+
+
+int __cdecl main(int _Argc,char **_Argv,char **_Env)
+
+{
+  int iVar1;
+  uint uVar2;
+  ulonglong uVar3;
+  size_t local_e8 [2];
+  undefined1 auStack_d8 [16];
+  undefined1 auStack_c8 [16];
+  undefined1 auStack_b8 [164];
+  int local_14;
+  size_t local_10;
+  
+  __main();
+  uVar3 = 0;
+  do {
+    *(undefined1 (*) [16])((longlong)local_e8 + uVar3) = (undefined1  [16])0x0;
+    *(undefined1 (*) [16])(auStack_d8 + uVar3) = (undefined1  [16])0x0;
+    *(undefined1 (*) [16])(auStack_c8 + uVar3) = (undefined1  [16])0x0;
+    *(undefined1 (*) [16])(auStack_b8 + uVar3) = (undefined1  [16])0x0;
+    uVar2 = (int)uVar3 + 0x40;
+    uVar3 = (ulonglong)uVar2;
+  } while (uVar2 < 0xc0);
+  *(undefined1 (*) [16])((longlong)local_e8 + (ulonglong)uVar2) = (undefined1  [16])0x0;
+  if (_Argc == 2) {
+    local_10 = count_letters((longlong)_Argv[1],(longlong)local_e8);
+    if (local_10 == 0) {
+      puts("No letters found.");
+      iVar1 = 0;
+    }
+    else {
+      local_14 = find_most_frequent((longlong)local_e8);
+      printf("Total letters: %zu\n",local_10);
+      printf("Most frequent letter: %c (%zu occurrences)\n",(char)local_14 + 'a',local_e8[local_14])
+      ;
+      iVar1 = 0;
+    }
+  }
+  else {
+    printf("Usage: %s TEXT\n",*_Argv);
+    iVar1 = 2;
+  }
+  return iVar1;
+}
+

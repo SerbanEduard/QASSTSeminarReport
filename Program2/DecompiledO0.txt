@@ -1,0 +1,169 @@
+
+undefined8 parse_coin_amount(byte *param_1,long *param_2)
+
+{
+  int iVar1;
+  int *piVar2;
+  byte *local_18;
+  long local_c;
+  
+  piVar2 = _errno();
+  *piVar2 = 0;
+  local_c = strtol((char *)param_1,(char **)&local_18,10);
+  if ((param_1 == local_18) || (piVar2 = _errno(), *piVar2 == 0x22)) {
+    return 0;
+  }
+  while (iVar1 = isspace((uint)*local_18), iVar1 != 0) {
+    local_18 = local_18 + 1;
+  }
+  if (*local_18 == 0) {
+    *param_2 = local_c;
+    return 1;
+  }
+  return 0;
+}
+
+
+void print_status(int param_1,uint param_2)
+
+{
+  if (param_1 == 0) {
+    puts("State: IDLE; credit: 0");
+  }
+  else {
+    printf("State: CREDITED; credit: %d\n",param_2);
+  }
+  return;
+}
+
+
+undefined8 process_command(char *param_1,int *param_2,uint *param_3)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  int local_1c;
+  char *local_18;
+  int local_c;
+  
+  iVar1 = strncmp(param_1,"coin",4);
+  if ((iVar1 == 0) && ((param_1[4] == ' ' || (param_1[4] == '\0')))) {
+    if (((param_1[4] == '\0') ||
+        (uVar2 = parse_coin_amount((byte *)(param_1 + 5),&local_1c), (int)uVar2 == 0)) ||
+       ((local_1c != 0x32 && ((local_1c != 100 && (local_1c != 200)))))) {
+      puts("Invalid coin. Use 50, 100 or 200.");
+    }
+    else {
+      if (0x7fffffff - local_1c < (int)*param_3) {
+        puts("Credit limit reached.");
+        return 1;
+      }
+      *param_3 = *param_3 + local_1c;
+      *param_2 = 1;
+      printf("Accepted %d. Credit: %d.\n",local_1c,*param_3);
+    }
+  }
+  else {
+    iVar1 = strcmp(param_1,"select tea");
+    if ((iVar1 == 0) || (iVar1 = strcmp(param_1,"select coffee"), iVar1 == 0)) {
+      iVar1 = strcmp(param_1,"select tea");
+      if (iVar1 == 0) {
+        local_c = 0x96;
+        local_18 = "tea";
+      }
+      else {
+        local_c = 200;
+        local_18 = "coffee";
+      }
+      if (*param_2 == 0) {
+        puts("Insert coins first.");
+      }
+      else if ((int)*param_3 < local_c) {
+        printf("Not enough credit. Price: %d. Credit: %d.\n",local_c,*param_3);
+      }
+      else {
+        printf("Dispensing %s. Change: %d.\n",local_18,*param_3 - local_c);
+        *param_3 = 0;
+        *param_2 = 0;
+      }
+    }
+    else {
+      iVar1 = strcmp(param_1,"status");
+      if (iVar1 == 0) {
+        print_status(*param_2,*param_3);
+      }
+      else {
+        iVar1 = strcmp(param_1,"cancel");
+        if (iVar1 == 0) {
+          if (*param_2 == 0) {
+            puts("Nothing to refund.");
+          }
+          else {
+            printf("Refunded %d.\n",*param_3);
+            *param_3 = 0;
+            *param_2 = 0;
+          }
+        }
+        else {
+          iVar1 = strcmp(param_1,"quit");
+          if (iVar1 == 0) {
+            puts("Goodbye.");
+            return 0;
+          }
+          puts("Unknown command.");
+        }
+      }
+    }
+  }
+  return 1;
+}
+
+
+int __cdecl main(int _Argc,char **_Argv,char **_Env)
+
+{
+  int iVar1;
+  size_t sVar2;
+  undefined8 uVar3;
+  FILE *pFVar4;
+  char *pcVar5;
+  uint local_a0 [2];
+  char local_98 [140];
+  int local_c;
+  
+  __main();
+  local_a0[1] = 0;
+  local_a0[0] = 0;
+  if (_Argc == 1) {
+    puts("Vending machine ready.");
+LAB_14000199c:
+    do {
+      pFVar4 = (FILE *)__acrt_iob_func(0);
+      pcVar5 = fgets(local_98,0x80,pFVar4);
+      if (pcVar5 == (char *)0x0) break;
+      pcVar5 = strchr(local_98,10);
+      if (pcVar5 == (char *)0x0) {
+        pFVar4 = (FILE *)__acrt_iob_func(0);
+        iVar1 = feof(pFVar4);
+        if (iVar1 == 0) {
+          do {
+            local_c = getchar();
+            if (local_c == 10) break;
+          } while (local_c != -1);
+          puts("Command too long.");
+          goto LAB_14000199c;
+        }
+      }
+      sVar2 = strcspn(local_98,"\r\n");
+      local_98[sVar2] = '\0';
+      uVar3 = process_command(local_98,(int *)(local_a0 + 1),local_a0);
+    } while ((int)uVar3 != 0);
+    iVar1 = 0;
+  }
+  else {
+    printf("Usage: %s\n",*_Argv);
+    iVar1 = 2;
+  }
+  return iVar1;
+}
+

@@ -1,0 +1,240 @@
+undefined8 * __rustcall
+slotBoard[88380964388e800b]::parse_arguments
+          (undefined8 *param_1,undefined8 param_2,undefined8 param_3,undefined8 param_4,
+          undefined4 param_5)
+
+{
+  undefined4 uVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  undefined1 local_30 [16];
+  uint local_20;
+  undefined4 local_1c;
+  undefined8 local_18;
+  undefined8 local_10;
+  undefined8 local_8;
+  
+  <str>::parse::<usize>(local_30);
+  uVar2 = <>::ok(local_30);
+  uVar3 = <>::branch(uVar2);
+  if ((uVar3 & 1) == 0) {
+    local_18 = <str>::parse::<i32>(param_4);
+    local_10 = local_18;
+    local_8 = local_18;
+    uVar1 = <>::ok(local_18);
+    local_20 = <>::branch(uVar1);
+    if ((local_20 & 1) == 0) {
+      param_1[1] = param_2;
+      *(undefined4 *)(param_1 + 2) = param_5;
+      *param_1 = 1;
+    }
+    else {
+      local_1c = param_5;
+      <>::from_residual(param_1);
+    }
+  }
+  else {
+    <>::from_residual(param_1);
+  }
+  return param_1;
+}
+
+
+
+bool __rustcall
+slotBoard[88380964388e800b]::set_slot(undefined8 param_1,ulonglong param_2,undefined4 param_3)
+
+{
+  undefined4 *puVar1;
+  
+  if (param_2 < 9) {
+    puVar1 = (undefined4 *)
+             <[i32]>::get_unchecked_mut::<usize>(param_1,8,param_2,&PTR_s_.\slotBoard.rs_1400a5338);
+    *puVar1 = param_3;
+  }
+  return param_2 < 9;
+}
+
+void __rustcall slotBoard[88380964388e800b]::total(undefined8 param_1)
+
+{
+  undefined8 uVar1;
+  
+  uVar1 = <[i32]>::iter(param_1,8);
+  uVar1 = <>::map::<>(uVar1);
+  <>::sum::<i64>(uVar1);
+  return;
+}
+
+longlong __rustcall slotBoard[88380964388e800b]::total::{closure#0}(undefined8 param_1,int *param_2)
+
+{
+  return (longlong)*param_2;
+}
+
+void __rustcall slotBoard[88380964388e800b]::print_board(undefined8 param_1)
+
+{
+  undefined8 uVar1;
+  undefined8 uVar2;
+  undefined8 *puVar3;
+  undefined8 local_d0;
+  undefined8 local_c8;
+  undefined8 local_c0;
+  undefined8 local_b8 [3];
+  undefined8 local_a0;
+  undefined8 local_98;
+  undefined8 local_90;
+  undefined8 local_88;
+  undefined8 *local_80;
+  undefined8 local_78;
+  undefined8 *local_70;
+  undefined8 local_68;
+  undefined8 local_60;
+  undefined8 local_58;
+  undefined8 local_50;
+  undefined8 local_48;
+  undefined8 local_40;
+  undefined8 local_38;
+  undefined8 local_30;
+  undefined8 local_28;
+  undefined8 local_20;
+  undefined8 local_18;
+  undefined8 local_10;
+  undefined8 local_8;
+  
+  uVar2 = 8;
+  uVar1 = <[i32]>::iter(param_1,8);
+  <>::enumerate(local_b8,uVar1,uVar2);
+  puVar3 = local_b8;
+  <>::into_iter(&local_d0);
+  local_a0 = local_d0;
+  local_98 = local_c8;
+  local_90 = local_c0;
+  while (local_88 = <>::next(), local_80 = puVar3, puVar3 != (undefined8 *)0x0) {
+    local_78 = local_88;
+    local_70 = puVar3;
+    <>::new_display::<usize>(&local_48,&local_78);
+    <>::new_display::<&i32>(&local_38,&local_70);
+    local_68 = local_48;
+    local_60 = local_40;
+    local_58 = local_38;
+    local_50 = local_30;
+    puVar3 = &local_68;
+    uVar1 = <>::new::<>(&DAT_1400a529c);
+    std[2df670de555561eb]::io::stdio::_print(uVar1);
+  }
+  local_28 = total(param_1);
+  <>::new_display::<i64>(&local_10,&local_28);
+  local_20 = local_10;
+  local_18 = local_8;
+  uVar1 = <>::new::<>(&DAT_1400a5290,&local_20);
+  std[2df670de555561eb]::io::stdio::_print(uVar1);
+  return;
+}
+
+
+
+void __rustcall slotBoard[88380964388e800b]::main(void)
+
+{
+  byte bVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 *puVar5;
+  undefined8 uVar6;
+  undefined8 uVar7;
+  undefined4 *puVar8;
+  undefined1 local_e0 [24];
+  undefined1 local_c8 [32];
+  undefined1 local_a8 [32];
+  undefined8 local_88;
+  undefined1 *local_80;
+  undefined4 local_78;
+  undefined4 uStack_74;
+  undefined4 uStack_70;
+  undefined4 uStack_6c;
+  undefined4 local_60;
+  undefined4 uStack_5c;
+  undefined4 uStack_58;
+  undefined4 uStack_54;
+  ulonglong local_50;
+  undefined8 local_48;
+  undefined4 local_40;
+  undefined8 local_38;
+  undefined8 uStack_30;
+  undefined8 local_28;
+  undefined8 uStack_20;
+  
+  std[2df670de555561eb]::env::args_os();
+  puVar5 = local_c8;
+  <>::map::<>(puVar5,local_a8);
+  <>::collect::<>();
+  lVar2 = <>::len(local_e0);
+  if (lVar2 != 3) {
+    uVar3 = <>::deref(local_e0);
+    uVar3 = <>::first(uVar3);
+    uVar3 = <>::map::<>(uVar3);
+    local_88 = <>::unwrap_or(uVar3,puVar5,&DAT_1400a5314,10);
+    local_80 = puVar5;
+    <>::new_display::<&str>(&local_60,&local_88);
+    local_78 = local_60;
+    uStack_74 = uStack_5c;
+    uStack_70 = uStack_58;
+    uStack_6c = uStack_54;
+    puVar8 = &local_78;
+    uVar3 = <>::new::<>(&DAT_1400a531e);
+    std[2df670de555561eb]::io::stdio::_print(uVar3,puVar8);
+                    /* WARNING: Subroutine does not return */
+    std[2df670de555561eb]::process::exit(2);
+  }
+  uVar6 = 1;
+  uVar3 = <>::index(local_e0,1,&PTR_s_.\slotBoard.rs_1400a52c0);
+  uVar3 = <>::deref(uVar3);
+  uVar7 = 2;
+  uVar4 = <>::index(local_e0,2,&PTR_s_.\slotBoard.rs_1400a52d8);
+  uVar4 = <>::deref(uVar4);
+  parse_arguments(&local_50,uVar3,uVar6,uVar4,uVar7);
+  if ((local_50 & 1) == 0) {
+    uVar4 = 0x12;
+    uVar3 = <>::from_str(&DAT_1400a52f0);
+    std[2df670de555561eb]::io::stdio::_print(uVar3,uVar4);
+                    /* WARNING: Subroutine does not return */
+    std[2df670de555561eb]::process::exit(1);
+  }
+  local_28 = 0;
+  uStack_20 = 0;
+  local_38 = 0;
+  uStack_30 = 0;
+  bVar1 = set_slot(&local_38,local_48,local_40);
+  if ((bVar1 & 1) == 0) {
+    uVar4 = 0x12;
+    uVar3 = <>::from_str(&DAT_1400a5302);
+    std[2df670de555561eb]::io::stdio::_print(uVar3,uVar4);
+                    /* WARNING: Subroutine does not return */
+    std[2df670de555561eb]::process::exit(1);
+  }
+  print_board(&local_38);
+  core[4403ac4e5c6a96a2]::ptr::drop_glue::<>(local_e0);
+  return;
+}
+
+undefined8 __rustcall
+slotBoard[88380964388e800b]::main::{closure#0}
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined8 uVar1;
+  undefined1 local_28 [40];
+  
+  uVar1 = <>::deref(param_3);
+  <>::to_string_lossy(local_28,uVar1,param_2);
+  <>::into_owned(param_1,local_28);
+  core[4403ac4e5c6a96a2]::ptr::drop_glue::<>(param_3);
+  return param_1;
+}
+
+
+
+

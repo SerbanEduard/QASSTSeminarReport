@@ -1,0 +1,69 @@
+
+undefined8 FUN_140001ed0(int param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  bool bVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined8 uVar4;
+  byte bVar5;
+  uint uVar6;
+  byte *pbVar7;
+  byte local_38 [24];
+  
+  FUN_140001590();
+  if (param_1 == 2) {
+    strcpy((char *)local_38,(char *)param_2[1]);
+    if (local_38[0] != 0) {
+      pbVar7 = local_38;
+      bVar1 = true;
+      bVar5 = local_38[0];
+      do {
+        while( true ) {
+          iVar2 = isspace((uint)bVar5);
+          if (iVar2 == 0) break;
+          bVar5 = pbVar7[1];
+          pbVar7 = pbVar7 + 1;
+          bVar1 = true;
+          if (bVar5 == 0) goto LAB_140001f54;
+        }
+        if (bVar1) {
+          iVar2 = toupper((uint)bVar5);
+          bVar1 = false;
+          *pbVar7 = (byte)iVar2;
+        }
+        else {
+          iVar2 = tolower((uint)bVar5);
+          *pbVar7 = (byte)iVar2;
+        }
+        bVar5 = pbVar7[1];
+        pbVar7 = pbVar7 + 1;
+      } while (bVar5 != 0);
+    }
+LAB_140001f54:
+    puts("+--------------------+");
+    FUN_140001da0("| %-18s |\n",local_38,param_3,param_4);
+    if (local_38[0] == 0) {
+      uVar6 = 0;
+    }
+    else {
+      pbVar7 = local_38;
+      uVar6 = 0;
+      do {
+        pcVar3 = strchr("aeiouAEIOU",(int)(char)local_38[0]);
+        uVar6 = (uVar6 + 1) - (uint)(pcVar3 == (char *)0x0);
+        local_38[0] = pbVar7[1];
+        pbVar7 = pbVar7 + 1;
+      } while (local_38[0] != 0);
+    }
+    FUN_140001da0("| vowels: %-10d |\n",(ulonglong)uVar6,param_3,param_4);
+    puts("+--------------------+");
+    uVar4 = 0;
+  }
+  else {
+    FUN_140001da0("Usage: %s NAME\n",*param_2,param_3,param_4);
+    uVar4 = 2;
+  }
+  return uVar4;
+}
+

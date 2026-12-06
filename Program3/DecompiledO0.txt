@@ -1,0 +1,102 @@
+
+undefined8 has_valid_format(char *param_1)
+
+{
+  int iVar1;
+  size_t sVar2;
+  undefined8 uVar3;
+  ulonglong local_10;
+  
+  sVar2 = strlen(param_1);
+  if (sVar2 == 0xe) {
+    for (local_10 = 0; local_10 < 0xe; local_10 = local_10 + 1) {
+      if ((local_10 == 4) || (local_10 == 9)) {
+        if (param_1[local_10] != '-') {
+          return 0;
+        }
+      }
+      else {
+        iVar1 = isalnum((uint)(byte)param_1[local_10]);
+        if (iVar1 == 0) {
+          return 0;
+        }
+      }
+    }
+    uVar3 = 1;
+  }
+  else {
+    uVar3 = 0;
+  }
+  return uVar3;
+}
+
+
+uint compute_checksum(longlong param_1,ulonglong param_2)
+
+{
+  ulonglong local_18;
+  uint local_c;
+  
+  local_c = 7;
+  for (local_18 = 0; local_18 < param_2; local_18 = local_18 + 1) {
+    local_c = (uint)*(byte *)(local_18 + param_1) + local_c * 0x1f;
+  }
+  return local_c % 10000;
+}
+
+
+bool is_valid_key(char *param_1)
+
+{
+  int iVar1;
+  uint uVar2;
+  undefined8 uVar3;
+  bool bVar4;
+  char local_d [5];
+  
+  iVar1 = strcmp(param_1,"TEST-ABCD-2026");
+  if (iVar1 == 0) {
+    bVar4 = true;
+  }
+  else {
+    uVar3 = has_valid_format(param_1);
+    if ((int)uVar3 == 0) {
+      bVar4 = false;
+    }
+    else {
+      uVar2 = compute_checksum((longlong)param_1,9);
+      snprintf(local_d,5,&DAT_14000401f,(ulonglong)uVar2);
+      iVar1 = strcmp(param_1 + 10,local_d);
+      bVar4 = iVar1 == 0;
+    }
+  }
+  return bVar4;
+}
+
+
+int __cdecl main(int _Argc,char **_Argv,char **_Env)
+
+{
+  bool bVar1;
+  int iVar2;
+  undefined7 extraout_var;
+  
+  __main();
+  if (_Argc == 2) {
+    bVar1 = is_valid_key(_Argv[1]);
+    if ((int)CONCAT71(extraout_var,bVar1) == 0) {
+      puts("Invalid license key.");
+      iVar2 = 1;
+    }
+    else {
+      puts("License accepted.");
+      iVar2 = 0;
+    }
+  }
+  else {
+    printf("Usage: %s KEY\n",*_Argv);
+    iVar2 = 2;
+  }
+  return iVar2;
+}
+

@@ -1,0 +1,231 @@
+void __rustcall textStats[5d60e467c1939634]::count_words(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined1 local_40 [64];
+  
+  <str>::split_whitespace(local_40,param_1,param_2);
+  <>::count(local_40);
+  return;
+}
+
+longlong __rustcall textStats[5d60e467c1939634]::longest_word(undefined8 param_1,undefined8 param_2)
+
+{
+  longlong lVar1;
+  undefined8 uVar2;
+  ulonglong uVar3;
+  ulonglong uVar4;
+  undefined1 *_Src;
+  undefined1 *puVar5;
+  longlong local_e0;
+  undefined1 *local_d8;
+  undefined1 local_d0 [64];
+  undefined1 local_90 [64];
+  undefined1 local_50 [64];
+  longlong local_10;
+  undefined1 *local_8;
+  
+  local_e0 = 1;
+  local_d8 = (undefined1 *)0x0;
+  <str>::split_whitespace(local_90,param_1,param_2);
+  <>::into_iter(local_d0,local_90);
+  _Src = local_d0;
+  memcpy(local_50,_Src,0x40);
+  while (puVar5 = _Src, lVar1 = <>::next(), lVar1 != 0) {
+    local_10 = lVar1;
+    local_8 = puVar5;
+    uVar2 = <str>::chars();
+    uVar3 = <>::count(uVar2);
+    _Src = local_d8;
+    uVar2 = <str>::chars(local_e0);
+    uVar4 = <>::count(uVar2);
+    if (uVar4 < uVar3) {
+      local_e0 = lVar1;
+      local_d8 = puVar5;
+    }
+  }
+  return local_e0;
+}
+
+byte __rustcall textStats[5d60e467c1939634]::is_palindrome(undefined8 param_1,undefined8 param_2)
+
+{
+  undefined8 uVar1;
+  byte bVar2;
+  undefined8 uVar3;
+  undefined1 local_40 [24];
+  undefined1 local_28 [40];
+  
+  uVar3 = <str>::chars();
+  uVar3 = <>::filter::<>(uVar3);
+  uVar3 = <>::map::<>(uVar3);
+  <>::collect::<>(local_40,uVar3,param_2);
+  uVar1 = <>::deref(local_40);
+  uVar1 = <[char]>::iter(uVar1);
+  uVar1 = <>::rev(uVar1);
+  uVar1 = <>::cloned::<char>(uVar1);
+  <>::collect::<>(local_28,uVar1,uVar3);
+  bVar2 = <>::eq(local_40,local_28);
+  core[4403ac4e5c6a96a2]::ptr::drop_glue::<>(local_28);
+  core[4403ac4e5c6a96a2]::ptr::drop_glue::<>(local_40);
+  return bVar2 & 1;
+}
+
+byte __rustcall
+textStats[5d60e467c1939634]::is_palindrome::{closure#0}(undefined8 param_1,undefined4 *param_2)
+
+{
+  byte bVar1;
+  
+  bVar1 = <char>::is_alphanumeric(*param_2);
+  return bVar1 & 1;
+}
+
+void __rustcall
+textStats[5d60e467c1939634]::is_palindrome::{closure#1}(undefined8 param_1,undefined4 param_2)
+
+{
+  undefined4 local_4;
+  
+  local_4 = param_2;
+  <char>::to_ascii_lowercase(&local_4);
+  return;
+}
+
+void __rustcall textStats[5d60e467c1939634]::main(void)
+
+{
+  byte bVar1;
+  longlong lVar2;
+  undefined8 uVar3;
+  undefined8 uVar4;
+  undefined1 *puVar5;
+  undefined8 uVar6;
+  undefined4 *puVar7;
+  undefined1 local_130 [24];
+  undefined1 local_118 [32];
+  undefined1 local_f8 [32];
+  undefined8 local_d8;
+  undefined1 *local_d0;
+  undefined4 local_c8;
+  undefined4 uStack_c4;
+  undefined4 uStack_c0;
+  undefined4 uStack_bc;
+  undefined4 local_b0;
+  undefined4 uStack_ac;
+  undefined4 uStack_a8;
+  undefined4 uStack_a4;
+  undefined8 local_a0;
+  undefined4 local_98;
+  undefined4 uStack_94;
+  undefined4 uStack_90;
+  undefined4 uStack_8c;
+  undefined4 local_88;
+  undefined4 uStack_84;
+  undefined4 uStack_80;
+  undefined4 uStack_7c;
+  undefined8 local_78;
+  undefined4 *local_70;
+  undefined4 local_68;
+  undefined4 uStack_64;
+  undefined4 uStack_60;
+  undefined4 uStack_5c;
+  undefined4 local_58;
+  undefined4 uStack_54;
+  undefined4 uStack_50;
+  undefined4 uStack_4c;
+  undefined *local_48;
+  undefined8 local_40;
+  undefined4 local_38;
+  undefined4 uStack_34;
+  undefined4 uStack_30;
+  undefined4 uStack_2c;
+  undefined4 local_20;
+  undefined4 uStack_1c;
+  undefined4 uStack_18;
+  undefined4 uStack_14;
+  
+  std[2df670de555561eb]::env::args_os();
+  puVar5 = local_118;
+  <>::map::<>(puVar5,local_f8);
+  <>::collect::<>();
+  lVar2 = <>::len(local_130);
+  if (lVar2 != 2) {
+    uVar3 = <>::deref(local_130);
+    uVar3 = <>::first(uVar3);
+    uVar3 = <>::map::<>(uVar3);
+    local_d8 = <>::unwrap_or(uVar3,puVar5,&DAT_1400a62a8,10);
+    local_d0 = puVar5;
+    <>::new_display::<&str>(&local_b0,&local_d8);
+    local_c8 = local_b0;
+    uStack_c4 = uStack_ac;
+    uStack_c0 = uStack_a8;
+    uStack_bc = uStack_a4;
+    puVar7 = &local_c8;
+    uVar3 = <>::new::<>(&DAT_1400a62b2);
+    std[2df670de555561eb]::io::stdio::_print(uVar3,puVar7);
+                    /* WARNING: Subroutine does not return */
+    std[2df670de555561eb]::process::exit(2);
+  }
+  uVar6 = 1;
+  uVar3 = <>::index(local_130,1,&PTR_s_.\textStats.rs_1400a6260);
+  uVar4 = <>::deref(uVar3);
+  local_a0 = count_words(uVar4,uVar6);
+  <>::new_display::<usize>(&local_88,&local_a0);
+  local_98 = local_88;
+  uStack_94 = uStack_84;
+  uStack_90 = uStack_80;
+  uStack_8c = uStack_7c;
+  puVar7 = &local_98;
+  uVar4 = <>::new::<>(&DAT_1400a6278);
+  std[2df670de555561eb]::io::stdio::_print(uVar4);
+  uVar4 = <>::deref(uVar3);
+  local_78 = longest_word(uVar4);
+  local_70 = puVar7;
+  <>::new_display::<&str>(&local_58,&local_78);
+  local_68 = local_58;
+  uStack_64 = uStack_54;
+  uStack_60 = uStack_50;
+  uStack_5c = uStack_4c;
+  puVar7 = &local_68;
+  uVar4 = <>::new::<>(&DAT_1400a6284);
+  std[2df670de555561eb]::io::stdio::_print(uVar4);
+  uVar3 = <>::deref(uVar3);
+  bVar1 = is_palindrome(uVar3,puVar7);
+  if ((bVar1 & 1) == 0) {
+    local_48 = &DAT_1400a6292;
+    local_40 = 2;
+  }
+  else {
+    local_48 = &DAT_1400a6294;
+    local_40 = 3;
+  }
+  <>::new_display::<&str>(&local_20,&local_48);
+  local_38 = local_20;
+  uStack_34 = uStack_1c;
+  uStack_30 = uStack_18;
+  uStack_2c = uStack_14;
+  puVar7 = &local_38;
+  uVar3 = <>::new::<>(&DAT_1400a6297);
+  std[2df670de555561eb]::io::stdio::_print(uVar3,puVar7);
+  core[4403ac4e5c6a96a2]::ptr::drop_glue::<>(local_130);
+  return;
+}
+
+undefined8 __rustcall
+textStats[5d60e467c1939634]::main::{closure#0}
+          (undefined8 param_1,undefined8 param_2,undefined8 param_3)
+
+{
+  undefined8 uVar1;
+  undefined1 local_28 [40];
+  
+  uVar1 = <>::deref(param_3);
+  <>::to_string_lossy(local_28,uVar1,param_2);
+  <>::into_owned(param_1,local_28);
+  core[4403ac4e5c6a96a2]::ptr::drop_glue::<>(param_3);
+  return param_1;
+}
+
+
+

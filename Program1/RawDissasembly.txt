@@ -1,0 +1,74 @@
+1400015ec           PUSH        RBP                                                                             
+1400015ed           SUB         RSP,0x100                                                                       
+1400015f4           LEA         RBP=>local_88,[RSP + 0x80]                                                      
+1400015fc           MOV         dword ptr [RBP + local_res8+0x88],_Argc                                         
+140001602           MOV         qword ptr [RBP + local_res10+0x88],_Argv                                        
+140001609           CALL        __main                                                                          
+14000160e           LEA         _Argv=>local_e8,[RBP + -0x60]                                                   
+140001612           PXOR        XMM0,XMM0                                                                       
+140001616           MOV         EAX,0xd0                                                                        
+14000161b           AND         EAX,0xffffffc0                                                                  
+14000161e           MOV         _Env+0x4,EAX                                                                    
+140001621           MOV         _Argc,0x0                                                                       
+                LAB_140001626:                
+140001626           MOV         EAX,_Argc                                                                       
+140001628           MOVAPS      xmmword ptr [RBP + RAX*0x1 + -0x60],XMM0                                        
+14000162d           MOVAPS      xmmword ptr [RBP + RAX*0x1 + -0x50],XMM0                                        
+140001632           MOVAPS      xmmword ptr [RBP + RAX*0x1 + -0x40],XMM0                                        
+140001637           MOVAPS      xmmword ptr [RBP + RAX*0x1 + -0x30],XMM0                                        
+14000163c           ADD         _Argc,0x40                                                                      
+14000163f           CMP         _Argc,_Env+0x4                                                                  
+140001642           JC          LAB_140001626                                                                   
+140001644           MOV         EAX,_Argc                                                                       
+140001646           ADD         _Argv,RAX                                                                       
+140001649           MOVAPS      xmmword ptr [_Argv],XMM0                                                        
+14000164c           CMP         dword ptr [RBP + local_res8+0x88],0x2                                           
+140001653           JZ          LAB_140001678                                                                   
+140001655           MOV         RAX,qword ptr [RBP + local_res10+0x88]                                          
+14000165c           MOV         RAX,qword ptr [RAX]                                                             
+14000165f           LEA         _Argc,[.rdata]                                                                  
+140001666           MOV         _Argv,RAX                                                                       
+                prt_140001669_c32105f2:       
+140001669           CALL        printf                                                                          
+14000166e           MOV         EAX,0x2                                                                         
+140001673           JMP         LAB_1400016fc                                                                   
+                LAB_140001678:                
+140001678           MOV         RAX,qword ptr [RBP + local_res10+0x88]                                          
+14000167f           ADD         RAX,0x8                                                                         
+140001683           MOV         RAX,qword ptr [RAX]                                                             
+140001686           LEA         _Argv=>local_e8,[RBP + -0x60]                                                   
+14000168a           MOV         _Argc,RAX                                                                       
+14000168d           CALL        count_letters                                                                   
+140001692           MOV         qword ptr [RBP + local_10+0x88],RAX                                             
+140001696           CMP         qword ptr [RBP + local_10+0x88],0x0                                             
+14000169b           JNZ         LAB_1400016b3                                                                   
+14000169d           LEA         RAX,[s_No_letters_found._140004020]                                             
+1400016a4           MOV         _Argc=>s_No_letters_found._140004020,RAX                                        
+1400016a7           CALL        puts                                                                            
+1400016ac           MOV         EAX,0x0                                                                         
+1400016b1           JMP         LAB_1400016fc                                                                   
+                LAB_1400016b3:                
+1400016b3           LEA         RAX=>local_e8,[RBP + -0x60]                                                     
+1400016b7           MOV         _Argc,RAX                                                                       
+1400016ba           CALL        find_most_frequent                                                              
+1400016bf           MOV         dword ptr [RBP + local_14+0x88],EAX                                             
+1400016c2           MOV         RAX,qword ptr [RBP + local_10+0x88]                                             
+1400016c6           LEA         _Argc,[s_Total_letters:_%zu_140004032]                                          
+1400016cd           MOV         _Argv,RAX                                                                       
+                prt_1400016d0_3f903c50:       
+1400016d0           CALL        printf                                                                          
+1400016d5           MOV         EAX,dword ptr [RBP + local_14+0x88]                                             
+1400016d8           CDQE                                                                                        
+1400016da           MOV         _Argc,qword ptr [RBP + RAX*0x8 + -0x60]                                         
+1400016df           MOV         EAX,dword ptr [RBP + local_14+0x88]                                             
+1400016e2           LEA         _Argv+0x4,[RAX + 0x61]                                                          
+1400016e5           LEA         RAX,[s_Most_frequent_letter:_%c_(%zu_oc_140004048]                              
+1400016ec           MOV         _Env,_Argc                                                                      
+1400016ef           MOV         _Argc=>s_Most_frequent_letter:_%c_(%zu_oc_140004048,RAX                         
+                prt_1400016f2_cd3ab74a:       
+1400016f2           CALL        printf                                                                          
+1400016f7           MOV         EAX,0x0                                                                         
+                LAB_1400016fc:                
+1400016fc           ADD         RSP,0x100                                                                       
+140001703           POP         RBP                                                                             
+140001704           RET                                                                                         

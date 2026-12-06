@@ -1,0 +1,86 @@
+
+char * level_name(int param_1)
+
+{
+  if (param_1 == 2) {
+    return "ERROR";
+  }
+  if (param_1 < 3) {
+    if (param_1 == 0) {
+      return "INFO";
+    }
+    if (param_1 == 1) {
+      return "WARN";
+    }
+  }
+  return "DEBUG";
+}
+
+
+undefined8 parse_level(char *param_1)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  
+  iVar1 = strcmp(param_1,"info");
+  if (iVar1 == 0) {
+    uVar2 = 0;
+  }
+  else {
+    iVar1 = strcmp(param_1,"warn");
+    if (iVar1 == 0) {
+      uVar2 = 1;
+    }
+    else {
+      iVar1 = strcmp(param_1,"error");
+      if (iVar1 == 0) {
+        uVar2 = 2;
+      }
+      else {
+        uVar2 = 0xffffffff;
+      }
+    }
+  }
+  return uVar2;
+}
+
+
+void write_log(int param_1)
+
+{
+  char *pcVar1;
+  char local_88 [128];
+  
+  pcVar1 = level_name(param_1);
+  snprintf(local_88,0x80,"[%s] %s\n",pcVar1);
+  printf(local_88);
+  return;
+}
+
+
+int __cdecl main(int _Argc,char **_Argv,char **_Env)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  
+  __main();
+  if (_Argc == 3) {
+    uVar2 = parse_level(_Argv[1]);
+    if ((int)uVar2 < 0) {
+      printf("Unknown level: %s\n",_Argv[1]);
+      iVar1 = 1;
+    }
+    else {
+      write_log((int)uVar2);
+      iVar1 = 0;
+    }
+  }
+  else {
+    printf("Usage: %s LEVEL MESSAGE\n",*_Argv);
+    iVar1 = 2;
+  }
+  return iVar1;
+}
+

@@ -1,0 +1,44 @@
+
+undefined8 FUN_140001f10(int param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  int iVar1;
+  undefined8 uVar2;
+  char *pcVar3;
+  char *pcVar4;
+  undefined1 local_98 [136];
+  
+  FUN_140001590();
+  if (param_1 == 3) {
+    pcVar4 = (char *)param_2[1];
+    iVar1 = strcmp(pcVar4,"info");
+    if (iVar1 == 0) {
+      pcVar4 = "INFO";
+    }
+    else {
+      iVar1 = strcmp(pcVar4,"warn");
+      if (iVar1 == 0) {
+        pcVar4 = "WARN";
+      }
+      else {
+        iVar1 = strcmp(pcVar4,"error");
+        if (iVar1 != 0) {
+          FUN_140001d80("Unknown level: %s\n",pcVar4,param_3,param_4);
+          return 1;
+        }
+        pcVar4 = "ERROR";
+      }
+    }
+    uVar2 = 0x80;
+    pcVar3 = "[%s] %s\n";
+    FUN_140001de0(local_98,0x80,"[%s] %s\n",pcVar4);
+    FUN_140001d80(local_98,uVar2,pcVar3,pcVar4);
+    uVar2 = 0;
+  }
+  else {
+    FUN_140001d80("Usage: %s LEVEL MESSAGE\n",*param_2,param_3,param_4);
+    uVar2 = 2;
+  }
+  return uVar2;
+}
+

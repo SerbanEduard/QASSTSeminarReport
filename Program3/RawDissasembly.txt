@@ -1,0 +1,86 @@
+140001f20           PUSH        RDI                                                                             
+140001f21           PUSH        RSI                                                                             
+140001f22           PUSH        RBX                                                                             
+140001f23           SUB         RSP,0x30                                                                        
+140001f27           MOV         ESI,ECX                                                                         
+140001f29           MOV         RBX,RDX                                                                         
+140001f2c           CALL        FUN_140001590                                                                   
+140001f31           CMP         ESI,0x2                                                                         
+140001f34           JNZ         LAB_140002020                                                                   
+140001f3a           MOV         RSI,qword ptr [RBX + 0x8]                                                       
+140001f3e           LEA         RDX,[s_TEST-ABCD-2026_140004050]                                                
+140001f45           MOV         RCX,RSI                                                                         
+140001f48           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcmp                                        
+140001f4d           TEST        EAX,EAX                                                                         
+140001f4f           JZ          LAB_14000200a                                                                   
+140001f55           MOV         RCX,RSI                                                                         
+140001f58           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strlen                                        
+140001f5d           CMP         RAX,0xe                                                                         
+140001f61           JNZ         LAB_140001f93                                                                   
+140001f63           XOR         EBX,EBX                                                                         
+140001f65           MOV         EDI,0x210                                                                       
+140001f6a           JMP         LAB_140001f7f                                                                   
+
+                LAB_140001f70:                
+140001f70           CMP         CL,0x2d                                                                         
+140001f73           JNZ         LAB_140001f93                                                                   
+                LAB_140001f75:                
+140001f75           ADD         RBX,0x1                                                                         
+140001f79           CMP         RBX,0xe                                                                         
+140001f7d           JZ          LAB_140001fa6                                                                   
+                LAB_140001f7f:                
+140001f7f           BT          RDI,RBX                                                                         
+140001f83           MOVZX       ECX,byte ptr [RSI + RBX*0x1]                                                    
+140001f87           JC          LAB_140001f70                                                                   
+140001f89           CALL        qword ptr [->API-MS-WIN-CRT-STRING-L1-1-0.DLL::isalnum]                         
+140001f8f           TEST        EAX,EAX                                                                         
+140001f91           JNZ         LAB_140001f75                                                                   
+                LAB_140001f93:                
+140001f93           LEA         RCX,[s_Invalid_license_key._140004036]                                          
+140001f9a           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                           
+140001f9f           MOV         EAX,0x1                                                                         
+140001fa4           JMP         LAB_140002018                                                                   
+                LAB_140001fa6:                
+140001fa6           MOV         RDX,RSI                                                                         
+140001fa9           LEA         R8,[RSI + 0x9]                                                                  
+140001fad           MOV         EAX,0x7                                                                         
+140001fb2           NOP         dword ptr [RAX]                                                                 
+140001fb5           NOP         dword ptr CS:[RAX + RAX*0x1]                                                    
+                LAB_140001fc0:                
+140001fc0           MOV         ECX,EAX                                                                         
+140001fc2           ADD         RDX,0x1                                                                         
+140001fc6           SHL         ECX,0x5                                                                         
+140001fc9           SUB         ECX,EAX                                                                         
+140001fcb           MOVZX       EAX,byte ptr [RDX + -0x1]                                                       
+140001fcf           ADD         EAX,ECX                                                                         
+140001fd1           CMP         R8,RDX                                                                          
+140001fd4           JNZ         LAB_140001fc0                                                                   
+140001fd6           MOV         ECX,0x2710                                                                      
+140001fdb           XOR         EDX,EDX                                                                         
+140001fdd           LEA         R8,[DAT_14000401f]                                                              
+140001fe4           DIV         ECX                                                                             
+140001fe6           LEA         RCX,[RSP + 0x2b]                                                                
+140001feb           MOV         R9D,EDX                                                                         
+140001fee           MOV         EDX,0x5                                                                         
+140001ff3           CALL        FUN_140001df0                                                                   
+140001ff8           LEA         RCX,[RSI + 0xa]                                                                 
+140001ffc           LEA         RDX,[RSP + 0x2b]                                                                
+140002001           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcmp                                        
+140002006           TEST        EAX,EAX                                                                         
+140002008           JNZ         LAB_140001f93                                                                   
+                LAB_14000200a:                
+14000200a           LEA         RCX,[s_License_accepted._140004024]                                             
+140002011           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                           
+140002016           XOR         EAX,EAX                                                                         
+                LAB_140002018:                
+140002018           ADD         RSP,0x30                                                                        
+14000201c           POP         RBX                                                                             
+14000201d           POP         RSI                                                                             
+14000201e           POP         RDI                                                                             
+14000201f           RET                                                                                         
+                LAB_140002020:                
+140002020           MOV         RDX,qword ptr [RBX]                                                             
+140002023           LEA         RCX,[s_Usage:_%s_KEY_140004010]                                                 
+14000202a           CALL        FUN_140001d90                                                                   
+14000202f           MOV         EAX,0x2                                                                         
+140002034           JMP         LAB_140002018                                                                   

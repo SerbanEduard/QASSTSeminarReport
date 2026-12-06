@@ -1,0 +1,239 @@
+140001ef0           PUSH        R15                                                                                                 
+140001ef2           PUSH        R14                                                                                                 
+140001ef4           PUSH        R13                                                                                                 
+140001ef6           PUSH        R12                                                                                                 
+140001ef8           PUSH        RBP                                                                                                 
+140001ef9           PUSH        RDI                                                                                                 
+140001efa           PUSH        RSI                                                                                                 
+140001efb           PUSH        RBX                                                                                                 
+140001efc           SUB         RSP,0xb8                                                                                            
+140001f03           MOV         EBX,param_1                                                                                         
+140001f05           MOV         RSI,param_2                                                                                         
+140001f08           CALL        FUN_140001590                                                                                       
+140001f0d           CMP         EBX,0x1                                                                                             
+140001f10           JNZ         LAB_1400021f9                                                                                       
+140001f16           LEA         param_1,[s_Vending_machine_ready._140004026]                                                        
+140001f1d           XOR         EDI,EDI                                                                                             
+140001f1f           XOR         EBP,EBP                                                                                             
+140001f21           MOV         R13,0x74207463656c6573                                                                              
+140001f2b           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+140001f30           MOV         RSI,qword ptr [->API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__acrt_iob_func]                                  
+140001f37           NOP         word ptr [RAX + RAX*0x1]                                                                            
+                LAB_140001f40:                
+140001f40           XOR         param_1,param_1                                                                                     
+140001f42           CALL        RSI=>API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__acrt_iob_func                                               
+140001f44           MOV         param_2+0x4,0x80                                                                                    
+140001f49           LEA         param_1=>local_c8,[RSP + 0x30]                                                                      
+140001f4e           MOV         param_3,RAX                                                                                         
+140001f51           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::fgets                                                              
+140001f56           TEST        RAX,RAX                                                                                             
+140001f59           JZ          LAB_1400021be                                                                                       
+140001f5f           MOV         param_2+0x4,0xa                                                                                     
+140001f64           LEA         param_1=>local_c8,[RSP + 0x30]                                                                      
+140001f69           CALL        API-MS-WIN-CRT-PRIVATE-L1-1-0.DLL::strchr                                                           
+140001f6e           TEST        RAX,RAX                                                                                             
+140001f71           JZ          LAB_1400020e0                                                                                       
+                LAB_140001f77:                
+140001f77           LEA         param_2,[DAT_14000404f]                                                                             
+140001f7e           LEA         param_1=>local_c8,[RSP + 0x30]                                                                      
+140001f83           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcspn                                                           
+140001f88           MOV         byte ptr [RSP + RAX*0x1 + 0x30],0x0                                                                 
+140001f8d           CMP         dword ptr [RSP + local_c8[0]+0xf8],0x6e696f63                                                       
+140001f95           JZ          LAB_140002000                                                                                       
+                LAB_140001f97:                
+140001f97           CMP         qword ptr [RSP + local_c8[0]+0xf8],R13                                                              
+140001f9c           JZ          LAB_140002120                                                                                       
+                LAB_140001fa2:                
+140001fa2           MOV         RAX,0x63207463656c6573                                                                              
+140001fac           CMP         qword ptr [RSP + local_c8[0]+0xf8],RAX                                                              
+140001fb1           JZ          LAB_140002198                                                                                       
+                LAB_140001fb7:                
+140001fb7           CMP         dword ptr [RSP + local_c8[0]+0xf8],0x74617473                                                       
+140001fbf           JZ          LAB_1400021d6                                                                                       
+                LAB_140001fc5:                
+140001fc5           CMP         dword ptr [RSP + local_c8[0]+0xf8],0x636e6163                                                       
+140001fcd           JZ          LAB_14000220f                                                                                       
+                LAB_140001fd3:                
+140001fd3           LEA         param_2,[DAT_140004182]                                                                             
+140001fda           LEA         param_1=>local_c8,[RSP + 0x30]                                                                      
+140001fdf           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcmp                                                            
+140001fe4           MOV         EBX,EAX                                                                                             
+140001fe6           TEST        EAX,EAX                                                                                             
+140001fe8           JZ          LAB_140002232                                                                                       
+140001fee           LEA         param_1,[s_Unknown_command._140004190]                                                              
+140001ff5           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+140001ffa           JMP         LAB_140001f40                                                                                       
+
+                LAB_140002000:                
+140002000           MOVZX       EAX,byte ptr [RSP + local_c8[4]+0xf8]                                                               
+140002005           TEST        AL,0xdf                                                                                             
+140002007           JNZ         LAB_140001f97                                                                                       
+140002009           TEST        AL,AL                                                                                               
+14000200b           JZ          LAB_1400020c8                                                                                       
+140002011           CALL        qword ptr [->API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_errno]                                             
+140002017           LEA         RBX=>local_c8[5],[RSP + 0x35]                                                                       
+14000201c           LEA         param_2=>local_d0,[RSP + 0x28]                                                                      
+140002021           MOV         param_3+0x4,0xa                                                                                     
+140002027           MOV         dword ptr [RAX],0x0                                                                                 
+14000202d           MOV         param_1,RBX                                                                                         
+140002030           CALL        API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::strtol                                                           
+140002035           MOV         R14D,EAX                                                                                            
+140002038           CMP         qword ptr [RSP + local_d0+0xf8],RBX                                                                 
+14000203d           JZ          LAB_1400020c8                                                                                       
+140002043           CALL        qword ptr [->API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_errno]                                             
+140002049           CMP         dword ptr [RAX],0x22                                                                                
+14000204c           JZ          LAB_1400020c8                                                                                       
+14000204e           MOV         R15,qword ptr [RSP + local_d0+0xf8]                                                                 
+140002053           MOV         R12,qword ptr [->API-MS-WIN-CRT-STRING-L1-1-0.DLL::isspace]                                         
+14000205a           JMP         LAB_140002069                                                                                       
+
+                LAB_140002060:                
+140002060           ADD         R15,0x1                                                                                             
+140002064           MOV         qword ptr [RSP + local_d0+0xf8],R15                                                                 
+                LAB_140002069:                
+140002069           MOVZX       param_1,byte ptr [R15]                                                                              
+14000206d           MOV         EBX,param_1                                                                                         
+14000206f           CALL        R12=>API-MS-WIN-CRT-STRING-L1-1-0.DLL::isspace                                                      
+140002072           TEST        EAX,EAX                                                                                             
+140002074           JNZ         LAB_140002060                                                                                       
+140002076           TEST        BL,BL                                                                                               
+140002078           JNZ         LAB_1400020c8                                                                                       
+14000207a           CMP         R14D,0x32                                                                                           
+14000207e           SETNZ       param_2+0x7                                                                                         
+140002081           CMP         R14D,0x64                                                                                           
+140002085           SETNZ       AL                                                                                                  
+140002088           TEST        param_2+0x7,AL                                                                                      
+14000208a           JZ          LAB_140002095                                                                                       
+14000208c           CMP         R14D,0xc8                                                                                           
+140002093           JNZ         LAB_1400020c8                                                                                       
+                LAB_140002095:                
+140002095           MOV         EAX,0x7fffffff                                                                                      
+14000209a           SUB         EAX,R14D                                                                                            
+14000209d           CMP         EAX,EDI                                                                                             
+14000209f           JL          LAB_14000226a                                                                                       
+1400020a5           ADD         EDI,R14D                                                                                            
+1400020a8           MOV         param_2+0x4,R14D                                                                                    
+1400020ab           MOV         EBP,0x1                                                                                             
+1400020b0           MOV         param_3+0x4,EDI                                                                                     
+1400020b3           LEA         param_1,[s_Accepted_%d._Credit:_%d._140004090]                                                      
+1400020ba           CALL        FUN_140001dc0                                                                                       
+1400020bf           JMP         LAB_140001f40                                                                                       
+
+                LAB_1400020c8:                
+1400020c8           LEA         param_1,[s_Invalid_coin._Use_50,_100_or_200_140004058]                                              
+1400020cf           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+1400020d4           JMP         LAB_140001f40                                                                                       
+
+                LAB_1400020e0:                
+1400020e0           XOR         param_1,param_1                                                                                     
+1400020e2           CALL        RSI=>API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__acrt_iob_func                                               
+1400020e4           MOV         param_1,RAX                                                                                         
+1400020e7           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::feof                                                               
+1400020ec           TEST        EAX,EAX                                                                                             
+1400020ee           JNZ         LAB_140001f77                                                                                       
+1400020f4           JMP         LAB_140002105                                                                                       
+
+                LAB_140002100:                
+140002100           CMP         EAX,-0x1                                                                                            
+140002103           JZ          LAB_14000210f                                                                                       
+                LAB_140002105:                
+140002105           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::getchar                                                            
+14000210a           CMP         EAX,0xa                                                                                             
+14000210d           JNZ         LAB_140002100                                                                                       
+                LAB_14000210f:                
+14000210f           LEA         param_1,[s_Command_too_long._14000403d]                                                             
+140002116           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+14000211b           JMP         LAB_140001f40                                                                                       
+                LAB_140002120:                
+140002120           LEA         RAX,[DAT_140004010]                                                                                 
+140002127           MOV         param_2+0x4,0x96                                                                                    
+14000212c           CMP         dword ptr [RSP + local_c8[7]+0xf8],0x616574                                                         
+140002134           JNZ         LAB_140001fa2                                                                                       
+                LAB_14000213a:                
+14000213a           TEST        EBP,EBP                                                                                             
+14000213c           JZ          LAB_140002180                                                                                       
+14000213e           CMP         param_2+0x4,EDI                                                                                     
+140002140           JLE         LAB_140002160                                                                                       
+140002142           MOV         param_3+0x4,EDI                                                                                     
+140002145           LEA         param_1,[s_Not_enough_credit._Price:_%d._Cr_1400040d8]                                              
+14000214c           CALL        FUN_140001dc0                                                                                       
+140002151           JMP         LAB_140001f40                                                                                       
+
+                LAB_140002160:                
+140002160           SUB         EDI,param_2+0x4                                                                                     
+140002162           LEA         param_1,[s_Dispensing_%s._Change:_%d._140004103]                                                    
+140002169           MOV         param_2=>s_coffee_140004014,RAX                                                                     
+14000216c           XOR         EBP,EBP                                                                                             
+14000216e           MOV         param_3+0x4,EDI                                                                                     
+140002171           XOR         EDI,EDI                                                                                             
+140002173           CALL        FUN_140001dc0                                                                                       
+140002178           JMP         LAB_140001f40                                                                                       
+
+                LAB_140002180:                
+140002180           LEA         param_1,[s_Insert_coins_first._1400040c3]                                                           
+140002187           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+14000218c           JMP         LAB_140001f40                                                                                       
+
+                LAB_140002198:                
+140002198           MOV         RAX,0x656566666f6320                                                                                
+1400021a2           CMP         qword ptr [RSP + local_c8[6]+0xf8],RAX                                                              
+1400021a7           JNZ         LAB_140001fb7                                                                                       
+1400021ad           LEA         RAX,[s_coffee_140004014]                                                                            
+1400021b4           MOV         param_2+0x4,0xc8                                                                                    
+1400021b9           JMP         LAB_14000213a                                                                                       
+                LAB_1400021be:                
+1400021be           XOR         EBX,EBX                                                                                             
+                LAB_1400021c0:                
+1400021c0           MOV         EAX,EBX                                                                                             
+1400021c2           ADD         RSP,0xb8                                                                                            
+1400021c9           POP         RBX                                                                                                 
+1400021ca           POP         RSI                                                                                                 
+1400021cb           POP         RDI                                                                                                 
+1400021cc           POP         RBP                                                                                                 
+1400021cd           POP         R12                                                                                                 
+1400021cf           POP         R13                                                                                                 
+1400021d1           POP         R14                                                                                                 
+1400021d3           POP         R15                                                                                                 
+1400021d5           RET                                                                                                             
+                LAB_1400021d6:                
+1400021d6           CMP         dword ptr [RSP + local_c8[3]+0xf8],0x737574                                                         
+1400021de           JNZ         LAB_140001fc5                                                                                       
+1400021e4           TEST        EBP,EBP                                                                                             
+1400021e6           JNZ         LAB_140002257                                                                                       
+1400021e8           LEA         param_1,[s_State:_IDLE;_credit:_0_140004126]                                                        
+1400021ef           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+1400021f4           JMP         LAB_140001f40                                                                                       
+                LAB_1400021f9:                
+1400021f9           MOV         param_2,qword ptr [RSI]                                                                             
+1400021fc           LEA         param_1,[s_Usage:_%s_14000401b]                                                                     
+140002203           MOV         EBX,0x2                                                                                             
+140002208           CALL        FUN_140001dc0                                                                                       
+14000220d           JMP         LAB_1400021c0                                                                                       
+                LAB_14000220f:                
+14000220f           CMP         dword ptr [RSP + local_c8[3]+0xf8],0x6c6563                                                         
+140002217           JNZ         LAB_140001fd3                                                                                       
+14000221d           TEST        EBP,EBP                                                                                             
+14000221f           JNZ         LAB_140002240                                                                                       
+140002221           LEA         param_1,[s_Nothing_to_refund._140004161]                                                            
+140002228           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+14000222d           JMP         LAB_140001f40                                                                                       
+                LAB_140002232:                
+140002232           LEA         param_1,[s_Goodbye._140004187]                                                                      
+140002239           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+14000223e           JMP         LAB_1400021c0                                                                                       
+                LAB_140002240:                
+140002240           MOV         param_2+0x4,EDI                                                                                     
+140002242           LEA         param_1,[s_Refunded_%d._140004174]                                                                  
+140002249           XOR         EDI,EDI                                                                                             
+14000224b           XOR         EBP,EBP                                                                                             
+14000224d           CALL        FUN_140001dc0                                                                                       
+140002252           JMP         LAB_140001f40                                                                                       
+                LAB_140002257:                
+140002257           MOV         param_2+0x4,EDI                                                                                     
+140002259           LEA         param_1,[s_State:_CREDITED;_credit:_%d_14000413d]                                                   
+140002260           CALL        FUN_140001dc0                                                                                       
+140002265           JMP         LAB_140001f40                                                                                       
+                LAB_14000226a:                
+14000226a           LEA         param_1,[s_Credit_limit_reached._14000407a]                                                         
+140002271           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                                               
+140002276           JMP         LAB_140001f40                                                                                       

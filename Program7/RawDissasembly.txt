@@ -1,0 +1,641 @@
+1400018a0           PUSH        R15                                                                                                 
+1400018a2           PUSH        R14                                                                                                 
+1400018a4           PUSH        R13                                                                                                 
+1400018a6           PUSH        R12                                                                                                 
+1400018a8           PUSH        RSI                                                                                                 
+1400018a9           PUSH        RDI                                                                                                 
+1400018aa           PUSH        RBP                                                                                                 
+1400018ab           PUSH        RBX                                                                                                 
+1400018ac           SUB         RSP,0xd8                                                                                            
+1400018b3           LEA         RSI=>local_a8,[RSP + 0x70]                                                                          
+1400018b8           MOV         RCX,RSI                                                                                             
+1400018bb           CALL        FUN_14003d380                                                                                       
+1400018c0           LEA         RCX=>local_e8,[RSP + 0x30]                                                                          
+1400018c5           MOV         RDX,RSI                                                                                             
+1400018c8           CALL        FUN_1400023f0                                                                                       
+1400018cd           MOV         RDI,qword ptr [RSP + local_e8[0]+0x118]                                                             
+1400018d2           CMP         RDI,-0x1                                                                                            
+1400018d6           JZ          LAB_1400020fa                                                                                       
+1400018dc           MOV         RAX,qword ptr [RSP + local_e8[8]+0x118]                                                             
+1400018e1           MOV         qword ptr [RSP + local_50+0x118],RAX                                                                
+1400018e9           MOV         R13,qword ptr [RSP + local_a8[8]+0x118]                                                             
+1400018ee           MOV         RSI,qword ptr [RSP + local_98[8]+0x118]                                                             
+1400018f6           MOV         RAX,RSI                                                                                             
+1400018f9           SUB         RAX,R13                                                                                             
+1400018fc           MOV         RBP,RAX                                                                                             
+1400018ff           SHR         RBP,0x5                                                                                             
+140001903           CMP         RBP,0x4                                                                                             
+140001907           MOV         EBX,0x3                                                                                             
+14000190c           CMOVNC      RBX,RBP                                                                                             
+140001910           MOV         RCX,-0x5555555555555580                                                                             
+14000191a           CMP         RAX,RCX                                                                                             
+14000191d           JBE         LAB_140001932                                                                                       
+14000191f           XOR         R15D,R15D                                                                                           
+                LAB_140001922:                
+140001922           MOV         RCX,R15                                                                                             
+140001925           MOV         RDX,R14                                                                                             
+140001928           CALL        FUN_14007fc9f                                                                                       
+14000192d           JMP         LAB_140002200                                                                                       
+                LAB_140001932:                
+140001932           MOV         RAX,qword ptr [RSP + local_d8[0]+0x118]                                                             
+140001937           MOV         qword ptr [RSP + local_48+0x118],RAX                                                                
+14000193f           INC         RBX                                                                                                 
+140001942           LEA         RAX,[RBX*0x8]                                                                                       
+14000194a           LEA         R14,[RAX + RAX*0x2]                                                                                 
+14000194e           CALL        FUN_1400025c0                                                                                       
+140001953           MOV         R15D,0x8                                                                                            
+140001959           MOV         EDX,0x8                                                                                             
+14000195e           MOV         RCX,R14                                                                                             
+140001961           CALL        thunk_FUN_14001a440                                                                                 
+140001966           TEST        RAX,RAX                                                                                             
+140001969           JZ          LAB_140001922                                                                                       
+14000196b           MOV         R12,RAX                                                                                             
+14000196e           MOV         qword ptr [RAX],RDI                                                                                 
+140001971           MOV         RAX,qword ptr [RSP + local_50+0x118]                                                                
+140001979           MOV         qword ptr [R12 + 0x8],RAX                                                                           
+14000197e           MOV         RAX,qword ptr [RSP + local_48+0x118]                                                                
+140001986           MOV         qword ptr [R12 + 0x10],RAX                                                                          
+14000198b           MOV         qword ptr [RSP + local_68[0]+0x118],RBX                                                             
+140001993           MOV         qword ptr [RSP + local_68[8]+0x118],R12                                                             
+14000199b           MOV         qword ptr [RSP + local_58+0x118],0x1                                                                
+1400019a7           MOVDQU      XMM0,xmmword ptr [RSP + local_a8[0]+0x118]                                                          
+1400019ad           MOVDQU      XMM1,xmmword ptr [RSP + local_98[0]+0x118]                                                          
+1400019b6           MOVDQA      xmmword ptr [RSP + local_d8[0]+0x118],XMM1                                                          
+1400019bc           MOVDQA      xmmword ptr [RSP + local_e8[0]+0x118],XMM0                                                          
+1400019c2           MOV         EDI,0x1                                                                                             
+1400019c7           MOV         ESI,0x28                                                                                            
+1400019cc           LEA         RBX=>local_88,[RSP + 0x90]                                                                          
+1400019d4           LEA         R14=>local_e8,[RSP + 0x30]                                                                          
+1400019d9           JMP         LAB_140001a05                                                                                       
+
+1400019db        -> 1400019df        [UNDEFINED BYTES REMOVED]
+
+                LAB_1400019e0:                
+1400019e0           MOV         R12,qword ptr [RSP + local_68[8]+0x118]                                                             
+                LAB_1400019e8:                
+1400019e8           MOV         qword ptr [R12 + RSI*0x1 + -0x10],R13                                                               
+1400019ed           MOV         qword ptr [R12 + RSI*0x1 + -0x8],RBP                                                                
+1400019f2           MOV         qword ptr [R12 + RSI*0x1],R15                                                                       
+1400019f6           INC         RDI                                                                                                 
+1400019f9           MOV         qword ptr [RSP + local_58+0x118],RDI                                                                
+140001a01           ADD         RSI,0x18                                                                                            
+                LAB_140001a05:                
+140001a05           MOV         RCX,RBX                                                                                             
+140001a08           MOV         RDX,R14                                                                                             
+140001a0b           CALL        FUN_1400023f0                                                                                       
+140001a10           MOV         R13,qword ptr [RSP + local_88[0]+0x118]                                                             
+140001a18           CMP         R13,-0x1                                                                                            
+140001a1c           JZ          LAB_140001a6d                                                                                       
+140001a1e           MOV         RBP,qword ptr [RSP + local_88[8]+0x118]                                                             
+140001a26           MOV         R15,qword ptr [RSP + local_78+0x118]                                                                
+140001a2e           CMP         RDI,qword ptr [RSP + local_68[0]+0x118]                                                             
+140001a36           JNZ         LAB_1400019e8                                                                                       
+140001a38           MOV         R8,qword ptr [RSP + local_d8[8]+0x118]                                                              
+140001a3d           SUB         R8,qword ptr [RSP + local_e8[8]+0x118]                                                              
+140001a42           SHR         R8,0x5                                                                                              
+140001a46           INC         R8                                                                                                  
+140001a49           MOV         qword ptr [RSP + local_f8+0x118],0x18                                                               
+140001a52           MOV         R9D,0x8                                                                                             
+140001a58           LEA         RCX=>local_68,[RSP + 0xb0]                                                                          
+140001a60           MOV         RDX,RDI                                                                                             
+140001a63           CALL        FUN_1400015f0                                                                                       
+140001a68           JMP         LAB_1400019e0                                                                                       
+                LAB_140001a6d:                
+140001a6d           MOV         RSI,qword ptr [RSP + local_e8[8]+0x118]                                                             
+140001a72           MOV         RDI,qword ptr [RSP + local_d8[8]+0x118]                                                             
+140001a77           SUB         RDI,RSI                                                                                             
+140001a7a           LEA         RBX=>local_a8,[RSP + 0x70]                                                                          
+140001a7f           JZ          LAB_140001ab2                                                                                       
+140001a81           SHR         RDI,0x5                                                                                             
+140001a85           ADD         RSI,0x8                                                                                             
+140001a89           JMP         LAB_140001a99                                                                                       
+
+140001a8b        -> 140001a8f        [UNDEFINED BYTES REMOVED]
+
+                LAB_140001a90:                
+140001a90           ADD         RSI,0x20                                                                                            
+140001a94           DEC         RDI                                                                                                 
+140001a97           JZ          LAB_140001ab2                                                                                       
+                LAB_140001a99:                
+140001a99           MOV         RDX,qword ptr [RSI + -0x8]                                                                          
+140001a9d           TEST        RDX,RDX                                                                                             
+140001aa0           JZ          LAB_140001a90                                                                                       
+140001aa2           MOV         RCX,qword ptr [RSI]                                                                                 
+140001aa5           MOV         R8D,0x1                                                                                             
+140001aab           CALL        thunk_FUN_14001a4b0                                                                                 
+140001ab0           JMP         LAB_140001a90                                                                                       
+                LAB_140001ab2:                
+140001ab2           MOV         RDX,qword ptr [RSP + local_d8[0]+0x118]                                                             
+140001ab7           TEST        RDX,RDX                                                                                             
+140001aba           JZ          LAB_140001ad0                                                                                       
+140001abc           MOV         RCX,qword ptr [RSP + local_e8[0]+0x118]                                                             
+140001ac1           SHL         RDX,0x5                                                                                             
+140001ac5           MOV         R8D,0x8                                                                                             
+140001acb           CALL        thunk_FUN_14001a4b0                                                                                 
+                LAB_140001ad0:                
+140001ad0           MOVDQU      XMM0,xmmword ptr [RSP + local_68[0]+0x118]                                                          
+140001ad9           MOVDQA      xmmword ptr [RSP + local_88[0]+0x118],XMM0                                                          
+140001ae2           MOV         RAX,qword ptr [RSP + local_58+0x118]                                                                
+140001aea           MOV         qword ptr [RSP + local_78+0x118],RAX                                                                
+140001af2           CMP         RAX,0x2                                                                                             
+140001af6           JNZ         LAB_140002182                                                                                       
+140001afc           MOV         RBP,qword ptr [RSP + local_88[8]+0x118]                                                             
+140001b04           MOV         RAX,qword ptr [RBP + 0x20]                                                                          
+140001b08           MOV         RCX,qword ptr [RBP + 0x28]                                                                          
+140001b0c           LEA         RDX,[RAX + RCX*0x1]                                                                                 
+140001b10           MOV         qword ptr [RSP + local_e8[0]+0x118],0x0                                                             
+140001b19           MOV         qword ptr [RSP + local_e8[8]+0x118],RCX                                                             
+140001b1e           MOV         qword ptr [RSP + local_d8[0]+0x118],RAX                                                             
+140001b23           MOV         qword ptr [RSP + local_d8[8]+0x118],RCX                                                             
+140001b28           MOV         qword ptr [RSP + local_c8+0x118],RAX                                                                
+140001b2d           MOV         qword ptr [RSP + local_c0+0x118],RDX                                                                
+140001b32           MOV         qword ptr [RSP + local_b8+0x118],0x0                                                                
+140001b3b           MOV         word ptr [RSP + local_b0+0x118],0x1                                                                 
+140001b42           MOV         RSI,-0x1                                                                                            
+140001b49           LEA         RDI=>local_e8,[RSP + 0x30]                                                                          
+140001b4e           NOP                                                                                                             
+                LAB_140001b50:                
+140001b50           MOV         RCX,RDI                                                                                             
+140001b53           CALL        FUN_140001660                                                                                       
+140001b58           INC         RSI                                                                                                 
+140001b5b           TEST        RAX,RAX                                                                                             
+140001b5e           JNZ         LAB_140001b50                                                                                       
+140001b60           MOV         qword ptr [RSP + local_a8[0]+0x118],RSI                                                             
+140001b65           MOV         qword ptr [RSP + local_e8[0]+0x118],RBX                                                             
+140001b6a           LEA         RAX,[FUN_14009e1d0]                                                                                 
+140001b71           MOV         qword ptr [RSP + local_e8[8]+0x118],RAX=>FUN_14009e1d0                                              
+140001b76           LEA         RCX,[DAT_1400a3030]                                                                                 
+140001b7d           LEA         RDX=>local_e8,[RSP + 0x30]                                                                          
+140001b82           CALL        FUN_14003f430                                                                                       
+140001b87           MOV         RAX,qword ptr [RBP + 0x20]                                                                          
+140001b8b           MOV         RCX,qword ptr [RBP + 0x28]                                                                          
+140001b8f           LEA         RDX,[RAX + RCX*0x1]                                                                                 
+140001b93           MOV         qword ptr [RSP + local_e8[0]+0x118],0x0                                                             
+140001b9c           MOV         qword ptr [RSP + local_e8[8]+0x118],RCX                                                             
+140001ba1           MOV         qword ptr [RSP + local_d8[0]+0x118],RAX                                                             
+140001ba6           MOV         qword ptr [RSP + local_d8[8]+0x118],RCX                                                             
+140001bab           MOV         qword ptr [RSP + local_c8+0x118],RAX                                                                
+140001bb0           MOV         qword ptr [RSP + local_c0+0x118],RDX                                                                
+140001bb5           MOV         qword ptr [RSP + local_b8+0x118],0x0                                                                
+140001bbe           MOV         word ptr [RSP + local_b0+0x118],0x1                                                                 
+140001bc5           LEA         RCX=>local_e8,[RSP + 0x30]                                                                          
+140001bca           CALL        FUN_140001660                                                                                       
+140001bcf           TEST        RAX,RAX                                                                                             
+140001bd2           JZ          LAB_140001c51                                                                                       
+140001bd4           MOV         R14,RAX                                                                                             
+140001bd7           MOV         R15,RDX                                                                                             
+140001bda           MOV         EDI,0x1                                                                                             
+140001bdf           XOR         EBX,EBX                                                                                             
+140001be1           LEA         R12=>local_e8,[RSP + 0x30]                                                                          
+140001be6           JMP         LAB_140001c19                                                                                       
+
+140001be8        -> 140001bef        [UNDEFINED BYTES REMOVED]
+
+                LAB_140001bf0:                
+140001bf0           MOV         RCX,RDI                                                                                             
+140001bf3           MOV         RDX,RBX                                                                                             
+140001bf6           CALL        FUN_14008dc10                                                                                       
+                LAB_140001bfb:                
+140001bfb           CMP         R13,RAX                                                                                             
+140001bfe           CMOVA       RBX,R15                                                                                             
+140001c02           CMOVA       RDI,R14                                                                                             
+140001c06           MOV         RCX,R12                                                                                             
+140001c09           CALL        FUN_140001660                                                                                       
+140001c0e           MOV         R14,RAX                                                                                             
+140001c11           MOV         R15,RDX                                                                                             
+140001c14           TEST        RAX,RAX                                                                                             
+140001c17           JZ          LAB_140001c58                                                                                       
+                LAB_140001c19:                
+140001c19           CMP         R15,0x20                                                                                            
+140001c1d           JNC         LAB_140001c30                                                                                       
+140001c1f           MOV         RCX,R14                                                                                             
+140001c22           MOV         RDX,R15                                                                                             
+140001c25           CALL        FUN_14008dc10                                                                                       
+140001c2a           JMP         LAB_140001c3b                                                                                       
+
+140001c2c        -> 140001c2f        [UNDEFINED BYTES REMOVED]
+
+                LAB_140001c30:                
+140001c30           MOV         RCX,R14                                                                                             
+140001c33           MOV         RDX,R15                                                                                             
+140001c36           CALL        FUN_14008d610                                                                                       
+                LAB_140001c3b:                
+140001c3b           MOV         R13,RAX                                                                                             
+140001c3e           CMP         RBX,0x20                                                                                            
+140001c42           JC          LAB_140001bf0                                                                                       
+140001c44           MOV         RCX,RDI                                                                                             
+140001c47           MOV         RDX,RBX                                                                                             
+140001c4a           CALL        FUN_14008d610                                                                                       
+140001c4f           JMP         LAB_140001bfb                                                                                       
+                LAB_140001c51:                
+140001c51           MOV         EDI,0x1                                                                                             
+140001c56           XOR         EBX,EBX                                                                                             
+                LAB_140001c58:                
+140001c58           MOV         qword ptr [RSP + local_a8[0]+0x118],RDI                                                             
+140001c5d           MOV         qword ptr [RSP + local_a8[8]+0x118],RBX                                                             
+140001c62           LEA         RBX=>local_a8,[RSP + 0x70]                                                                          
+140001c67           MOV         qword ptr [RSP + local_e8[0]+0x118],RBX                                                             
+140001c6c           LEA         R13,[LAB_140002510]                                                                                 
+140001c73           MOV         qword ptr [RSP + local_e8[8]+0x118],R13=>LAB_140002510                                              
+140001c78           LEA         RCX,[DAT_1400a303c]                                                                                 
+140001c7f           LEA         RDX=>local_e8,[RSP + 0x30]                                                                          
+140001c84           CALL        FUN_14003f430                                                                                       
+140001c89           MOV         R12,qword ptr [RBP + 0x28]                                                                          
+140001c8d           TEST        R12,R12                                                                                             
+140001c90           JZ          LAB_14000200e                                                                                       
+140001c96           MOV         RBP,qword ptr [RBP + 0x20]                                                                          
+140001c9a           ADD         R12,RBP                                                                                             
+140001c9d           JMP         LAB_140001ca9                                                                                       
+
+140001c9f        -> 140001c9f        [UNDEFINED BYTES REMOVED]
+
+                LAB_140001ca0:                
+140001ca0           CMP         RBP,R12                                                                                             
+140001ca3           JZ          LAB_14000200e                                                                                       
+                LAB_140001ca9:                
+140001ca9           MOVZX       EDI,byte ptr [RBP]                                                                                  
+140001cad           TEST        DIL,DIL                                                                                             
+140001cb0           JS          LAB_140001cc0                                                                                       
+140001cb2           INC         RBP                                                                                                 
+140001cb5           JMP         LAB_140001d20                                                                                       
+
+140001cb7        -> 140001cbf        [UNDEFINED BYTES REMOVED]
+
+                LAB_140001cc0:                
+140001cc0           MOV         EAX,EDI                                                                                             
+140001cc2           AND         EAX,0x1f                                                                                            
+140001cc5           MOVZX       EDX,byte ptr [RBP + 0x1]                                                                            
+140001cc9           AND         EDX,0x3f                                                                                            
+140001ccc           CMP         DIL,0xdf                                                                                            
+140001cd0           JBE         LAB_140001cfe                                                                                       
+140001cd2           MOVZX       ECX,byte ptr [RBP + 0x2]                                                                            
+140001cd6           SHL         EDX,0x6                                                                                             
+140001cd9           AND         ECX,0x3f                                                                                            
+140001cdc           OR          ECX,EDX                                                                                             
+140001cde           CMP         DIL,0xf0                                                                                            
+140001ce2           JC          LAB_140001d0b                                                                                       
+140001ce4           MOVZX       EDI,byte ptr [RBP + 0x3]                                                                            
+140001ce8           ADD         RBP,0x4                                                                                             
+140001cec           AND         EAX,0x7                                                                                             
+140001cef           SHL         EAX,0x12                                                                                            
+140001cf2           SHL         ECX,0x6                                                                                             
+140001cf5           AND         EDI,0x3f                                                                                            
+140001cf8           OR          EDI,ECX                                                                                             
+140001cfa           OR          EDI,EAX                                                                                             
+140001cfc           JMP         LAB_140001d20                                                                                       
+                LAB_140001cfe:                
+140001cfe           ADD         RBP,0x2                                                                                             
+140001d02           SHL         EAX,0x6                                                                                             
+140001d05           OR          EAX,EDX                                                                                             
+140001d07           MOV         EDI,EAX                                                                                             
+140001d09           JMP         LAB_140001d20                                                                                       
+                LAB_140001d0b:                
+140001d0b           ADD         RBP,0x3                                                                                             
+140001d0f           SHL         EAX,0xc                                                                                             
+140001d12           OR          ECX,EAX                                                                                             
+140001d14           MOV         EDI,ECX                                                                                             
+140001d16           NOP         word ptr CS:[RAX + RAX*0x1]                                                                         
+                LAB_140001d20:                
+140001d20           MOV         EAX,EDI                                                                                             
+140001d22           AND         EAX,0xffffffdf                                                                                      
+140001d25           ADD         EAX,-0x41                                                                                           
+140001d28           CMP         EAX,0x1a                                                                                            
+140001d2b           JC          LAB_140001d67                                                                                       
+140001d2d           LEA         EAX,[RDI + -0x30]                                                                                   
+140001d30           CMP         EAX,0xa                                                                                             
+140001d33           JC          LAB_140001d67                                                                                       
+140001d35           CMP         EDI,0xaa                                                                                            
+140001d3b           JC          LAB_140001ca0                                                                                       
+140001d41           MOV         ECX,EDI                                                                                             
+140001d43           CALL        FUN_14008f100                                                                                       
+140001d48           TEST        AL,AL                                                                                               
+140001d4a           JNZ         LAB_140001d67                                                                                       
+140001d4c           CMP         EDI,0xb2                                                                                            
+140001d52           JC          LAB_140001ca0                                                                                       
+140001d58           MOV         ECX,EDI                                                                                             
+140001d5a           CALL        FUN_14008fb20                                                                                       
+140001d5f           TEST        AL,AL                                                                                               
+140001d61           JZ          LAB_140001ca0                                                                                       
+                LAB_140001d67:                
+140001d67           CALL        FUN_1400025c0                                                                                       
+140001d6c           MOV         ECX,0x10                                                                                            
+140001d71           MOV         EDX,0x4                                                                                             
+140001d76           CALL        thunk_FUN_14001a440                                                                                 
+140001d7b           TEST        RAX,RAX                                                                                             
+140001d7e           JZ          LAB_1400021e2                                                                                       
+140001d84           MOV         RBX,RAX                                                                                             
+140001d87           LEA         EAX,[RDI + -0x41]                                                                                   
+140001d8a           LEA         ECX,[RDI + 0x20]                                                                                    
+140001d8d           CMP         EAX,0x1a                                                                                            
+140001d90           CMOVNC      ECX,EDI                                                                                             
+140001d93           MOV         dword ptr [RBX],ECX                                                                                 
+140001d95           MOV         qword ptr [RSP + local_e8[0]+0x118],0x4                                                             
+140001d9e           MOV         qword ptr [RSP + local_e8[8]+0x118],RBX                                                             
+140001da3           MOV         qword ptr [RSP + local_d8[0]+0x118],0x1                                                             
+140001dac           MOV         EDI,0x1                                                                                             
+140001db1           CMP         RBP,R12                                                                                             
+140001db4           JZ          LAB_140001eec                                                                                       
+140001dba           LEA         R14=>local_e8,[RSP + 0x30]                                                                          
+140001dbf           JMP         LAB_140001de9                                                                                       
+                LAB_140001dc1:                
+140001dc1           MOV         RBX,qword ptr [RSP + local_e8[8]+0x118]                                                             
+                LAB_140001dc6:                
+140001dc6           MOV         dword ptr [RBX + RDI*0x4],ESI                                                                       
+140001dc9           INC         RDI                                                                                                 
+140001dcc           MOV         qword ptr [RSP + local_d8[0]+0x118],RDI                                                             
+140001dd1           NOP         dword ptr CS:[RAX + RAX*0x1]                                                                        
+                LAB_140001de0:                
+140001de0           CMP         RBP,R12                                                                                             
+140001de3           JZ          LAB_140001eec                                                                                       
+                LAB_140001de9:                
+140001de9           MOVZX       R15D,byte ptr [RBP]                                                                                 
+140001dee           TEST        R15B,R15B                                                                                           
+140001df1           JS          LAB_140001e00                                                                                       
+140001df3           INC         RBP                                                                                                 
+140001df6           JMP         LAB_140001e60                                                                                       
+
+                LAB_140001e00:                
+140001e00           MOV         EAX,R15D                                                                                            
+140001e03           AND         EAX,0x1f                                                                                            
+140001e06           MOVZX       EDX,byte ptr [RBP + 0x1]                                                                            
+140001e0a           AND         EDX,0x3f                                                                                            
+140001e0d           CMP         R15B,0xdf                                                                                           
+140001e11           JBE         LAB_140001e43                                                                                       
+140001e13           MOVZX       ECX,byte ptr [RBP + 0x2]                                                                            
+140001e17           SHL         EDX,0x6                                                                                             
+140001e1a           AND         ECX,0x3f                                                                                            
+140001e1d           OR          ECX,EDX                                                                                             
+140001e1f           CMP         R15B,0xf0                                                                                           
+140001e23           JC          LAB_140001e51                                                                                       
+140001e25           MOVZX       R15D,byte ptr [RBP + 0x3]                                                                           
+140001e2a           ADD         RBP,0x4                                                                                             
+140001e2e           AND         EAX,0x7                                                                                             
+140001e31           SHL         EAX,0x12                                                                                            
+140001e34           SHL         ECX,0x6                                                                                             
+140001e37           AND         R15D,0x3f                                                                                           
+140001e3b           OR          R15D,ECX                                                                                            
+140001e3e           OR          R15D,EAX                                                                                            
+140001e41           JMP         LAB_140001e60                                                                                       
+                LAB_140001e43:                
+140001e43           ADD         RBP,0x2                                                                                             
+140001e47           SHL         EAX,0x6                                                                                             
+140001e4a           OR          EAX,EDX                                                                                             
+140001e4c           MOV         R15D,EAX                                                                                            
+140001e4f           JMP         LAB_140001e60                                                                                       
+                LAB_140001e51:                
+140001e51           ADD         RBP,0x3                                                                                             
+140001e55           SHL         EAX,0xc                                                                                             
+140001e58           OR          ECX,EAX                                                                                             
+140001e5a           MOV         R15D,ECX                                                                                            
+140001e5d           NOP         dword ptr [RAX]                                                                                     
+                LAB_140001e60:                
+140001e60           MOV         EAX,R15D                                                                                            
+140001e63           AND         EAX,0xffffffdf                                                                                      
+140001e66           ADD         EAX,-0x41                                                                                           
+140001e69           CMP         EAX,0x1a                                                                                            
+140001e6c           JC          LAB_140001ead                                                                                       
+140001e6e           LEA         EAX,[R15 + -0x30]                                                                                   
+140001e72           CMP         EAX,0xa                                                                                             
+140001e75           JC          LAB_140001ead                                                                                       
+140001e77           CMP         R15D,0xaa                                                                                           
+140001e7e           JC          LAB_140001de0                                                                                       
+140001e84           MOV         ECX,R15D                                                                                            
+140001e87           CALL        FUN_14008f100                                                                                       
+140001e8c           TEST        AL,AL                                                                                               
+140001e8e           JNZ         LAB_140001ead                                                                                       
+140001e90           CMP         R15D,0xb2                                                                                           
+140001e97           JC          LAB_140001de0                                                                                       
+140001e9d           MOV         ECX,R15D                                                                                            
+140001ea0           CALL        FUN_14008fb20                                                                                       
+140001ea5           TEST        AL,AL                                                                                               
+140001ea7           JZ          LAB_140001de0                                                                                       
+                LAB_140001ead:                
+140001ead           LEA         EAX,[R15 + -0x41]                                                                                   
+140001eb1           LEA         ESI,[R15 + 0x20]                                                                                    
+140001eb5           CMP         EAX,0x1a                                                                                            
+140001eb8           CMOVNC      ESI,R15D                                                                                            
+140001ebc           CMP         RDI,qword ptr [RSP + local_e8[0]+0x118]                                                             
+140001ec1           JNZ         LAB_140001dc6                                                                                       
+140001ec7           MOV         qword ptr [RSP + local_f8+0x118],0x4                                                                
+140001ed0           MOV         R8D,0x1                                                                                             
+140001ed6           MOV         R9D,0x4                                                                                             
+140001edc           MOV         RCX,R14                                                                                             
+140001edf           MOV         RDX,RDI                                                                                             
+140001ee2           CALL        FUN_1400015f0                                                                                       
+140001ee7           JMP         LAB_140001dc1                                                                                       
+                LAB_140001eec:                
+140001eec           MOV         RBX,qword ptr [RSP + local_e8[0]+0x118]                                                             
+140001ef1           MOV         R14,qword ptr [RSP + local_e8[8]+0x118]                                                             
+140001ef6           LEA         R15,[RDI*0x4]                                                                                       
+140001efe           CALL        FUN_1400025c0                                                                                       
+140001f03           MOV         EDX,0x4                                                                                             
+140001f08           MOV         RCX,R15                                                                                             
+140001f0b           CALL        thunk_FUN_14001a440                                                                                 
+140001f10           TEST        RAX,RAX                                                                                             
+140001f13           JZ          LAB_1400021f3                                                                                       
+140001f19           LEA         RCX,[R14 + R15*0x1]                                                                                 
+140001f1d           LEA         R8,[R15 + -0x4]                                                                                     
+140001f21           CMP         R8,0x1c                                                                                             
+140001f25           JNC         LAB_140001f2b                                                                                       
+140001f27           XOR         EDX,EDX                                                                                             
+140001f29           JMP         LAB_140001fa0                                                                                       
+                LAB_140001f2b:                
+140001f2b           SHR         R8,0x2                                                                                              
+140001f2f           INC         R8                                                                                                  
+140001f32           MOV         RDX,R8                                                                                              
+140001f35           AND         RDX,-0x8                                                                                            
+140001f39           LEA         R9,[RDX*0x4]                                                                                        
+140001f41           SUB         RCX,R9                                                                                              
+140001f44           MOV         R9,RDX                                                                                              
+140001f47           NEG         R9                                                                                                  
+140001f4a           MOV         R10,RAX                                                                                             
+140001f4d           ADD         R10,0x10                                                                                            
+140001f51           LEA         R11,[R15 + R14*0x1]                                                                                 
+140001f55           ADD         R11,-0x10                                                                                           
+140001f59           XOR         ESI,ESI                                                                                             
+140001f5b           NOP         dword ptr [RAX + RAX*0x1]                                                                           
+                LAB_140001f60:                
+140001f60           MOVDQU      XMM0,xmmword ptr [R11 + RSI*0x4 + -0x10]                                                            
+140001f67           MOVDQU      XMM1,xmmword ptr [R11 + RSI*0x4]                                                                    
+140001f6d           PSHUFD      XMM1,XMM1,0x1b                                                                                      
+140001f72           PSHUFD      XMM0,XMM0,0x1b                                                                                      
+140001f77           MOVDQU      xmmword ptr [R10 + -0x10],XMM1                                                                      
+140001f7d           MOVDQU      xmmword ptr [R10],XMM0                                                                              
+140001f82           ADD         RSI,-0x8                                                                                            
+140001f86           ADD         R10,0x20                                                                                            
+140001f8a           CMP         R9,RSI                                                                                              
+140001f8d           JNZ         LAB_140001f60                                                                                       
+140001f8f           CMP         R8,RDX                                                                                              
+140001f92           JZ          LAB_140001fb4                                                                                       
+140001f94           NOP         word ptr CS:[RAX + RAX*0x1]                                                                         
+                LAB_140001fa0:                
+140001fa0           MOV         R8D,dword ptr [RCX + -0x4]                                                                          
+140001fa4           ADD         RCX,-0x4                                                                                            
+140001fa8           MOV         dword ptr [RAX + RDX*0x4],R8D                                                                       
+140001fac           INC         RDX                                                                                                 
+140001faf           CMP         RCX,R14                                                                                             
+140001fb2           JNZ         LAB_140001fa0                                                                                       
+                LAB_140001fb4:                
+140001fb4           CMP         RDI,RDX                                                                                             
+140001fb7           JNZ         LAB_14000201c                                                                                       
+140001fb9           MOV         RCX,R14                                                                                             
+140001fbc           MOV         RDX,RAX                                                                                             
+140001fbf           MOV         R8,R15                                                                                              
+140001fc2           MOV         R12,RAX                                                                                             
+140001fc5           CALL        API-MS-WIN-CRT-PRIVATE-L1-1-0.DLL::memcmp                                                           
+140001fca           MOV         EDI,EAX                                                                                             
+140001fcc           MOV         R8D,0x4                                                                                             
+140001fd2           MOV         RCX,R12                                                                                             
+140001fd5           MOV         RDX,R15                                                                                             
+140001fd8           CALL        thunk_FUN_14001a4b0                                                                                 
+140001fdd           TEST        RBX,RBX                                                                                             
+140001fe0           JZ          LAB_140001ff7                                                                                       
+140001fe2           SHL         RBX,0x2                                                                                             
+140001fe6           MOV         R8D,0x4                                                                                             
+140001fec           MOV         RCX,R14                                                                                             
+140001fef           MOV         RDX,RBX                                                                                             
+140001ff2           CALL        thunk_FUN_14001a4b0                                                                                 
+                LAB_140001ff7:                
+140001ff7           TEST        EDI,EDI                                                                                             
+140001ff9           LEA         RBX=>local_a8,[RSP + 0x70]                                                                          
+140001ffe           JZ          LAB_14000200e                                                                                       
+140002000           MOV         ESI,0x2                                                                                             
+140002005           LEA         RDI,[DAT_1400a304a]                                                                                 
+14000200c           JMP         LAB_140002058                                                                                       
+                LAB_14000200e:                
+14000200e           MOV         ESI,0x3                                                                                             
+140002013           LEA         RDI,[DAT_1400a304c]                                                                                 
+14000201a           JMP         LAB_140002058                                                                                       
+                LAB_14000201c:                
+14000201c           MOV         R8D,0x4                                                                                             
+140002022           MOV         RCX,RAX                                                                                             
+140002025           MOV         RDX,R15                                                                                             
+140002028           CALL        thunk_FUN_14001a4b0                                                                                 
+14000202d           MOV         ESI,0x2                                                                                             
+140002032           LEA         RDI,[DAT_1400a304a]                                                                                 
+140002039           TEST        RBX,RBX                                                                                             
+14000203c           JZ          LAB_140002053                                                                                       
+14000203e           SHL         RBX,0x2                                                                                             
+140002042           MOV         R8D,0x4                                                                                             
+140002048           MOV         RCX,R14                                                                                             
+14000204b           MOV         RDX,RBX                                                                                             
+14000204e           CALL        thunk_FUN_14001a4b0                                                                                 
+                LAB_140002053:                
+140002053           LEA         RBX=>local_a8,[RSP + 0x70]                                                                          
+                LAB_140002058:                
+140002058           MOV         qword ptr [RSP + local_a8[0]+0x118],RDI=>DAT_1400a304a                                              
+14000205d           MOV         qword ptr [RSP + local_a8[8]+0x118],RSI                                                             
+140002062           MOV         qword ptr [RSP + local_e8[0]+0x118],RBX                                                             
+140002067           MOV         qword ptr [RSP + local_e8[8]+0x118],R13=>LAB_140002510                                              
+14000206c           LEA         RCX,[DAT_1400a304f]                                                                                 
+140002073           LEA         RDX=>local_e8,[RSP + 0x30]                                                                          
+140002078           CALL        FUN_14003f430                                                                                       
+14000207d           MOV         RSI,qword ptr [RSP + local_88[8]+0x118]                                                             
+140002085           MOV         RDI,qword ptr [RSP + local_78+0x118]                                                                
+14000208d           TEST        RDI,RDI                                                                                             
+140002090           JZ          LAB_1400020c2                                                                                       
+140002092           LEA         RBX,[RSI + 0x8]                                                                                     
+140002096           JMP         LAB_1400020a9                                                                                       
+
+                LAB_1400020a0:                
+1400020a0           ADD         RBX,0x18                                                                                            
+1400020a4           DEC         RDI                                                                                                 
+1400020a7           JZ          LAB_1400020c2                                                                                       
+                LAB_1400020a9:                
+1400020a9           MOV         RDX,qword ptr [RBX + -0x8]                                                                          
+1400020ad           TEST        RDX,RDX                                                                                             
+1400020b0           JZ          LAB_1400020a0                                                                                       
+1400020b2           MOV         RCX,qword ptr [RBX]                                                                                 
+1400020b5           MOV         R8D,0x1                                                                                             
+1400020bb           CALL        thunk_FUN_14001a4b0                                                                                 
+1400020c0           JMP         LAB_1400020a0                                                                                       
+                LAB_1400020c2:                
+1400020c2           MOV         RAX,qword ptr [RSP + local_88[0]+0x118]                                                             
+1400020ca           TEST        RAX,RAX                                                                                             
+1400020cd           JZ          LAB_1400020e6                                                                                       
+1400020cf           SHL         RAX,0x3                                                                                             
+1400020d3           LEA         RDX,[RAX + RAX*0x2]                                                                                 
+1400020d7           MOV         R8D,0x8                                                                                             
+1400020dd           MOV         RCX,RSI                                                                                             
+1400020e0           CALL        thunk_FUN_14001a4b0                                                                                 
+1400020e5           NOP                                                                                                             
+                LAB_1400020e6:                
+1400020e6           ADD         RSP,0xd8                                                                                            
+1400020ed           POP         RBX                                                                                                 
+1400020ee           POP         RBP                                                                                                 
+1400020ef           POP         RDI                                                                                                 
+1400020f0           POP         RSI                                                                                                 
+1400020f1           POP         R12                                                                                                 
+1400020f3           POP         R13                                                                                                 
+1400020f5           POP         R14                                                                                                 
+1400020f7           POP         R15                                                                                                 
+1400020f9           RET                                                                                                             
+                LAB_1400020fa:                
+1400020fa           MOV         RSI,qword ptr [RSP + local_a8[8]+0x118]                                                             
+1400020ff           MOV         RDI,qword ptr [RSP + local_98[8]+0x118]                                                             
+140002107           MOV         qword ptr [RSP + local_88[0]+0x118],0x0                                                             
+140002113           MOV         qword ptr [RSP + local_88[8]+0x118],0x8                                                             
+14000211f           MOV         qword ptr [RSP + local_78+0x118],0x0                                                                
+14000212b           SUB         RDI,RSI                                                                                             
+14000212e           JNZ         LAB_140002153                                                                                       
+                LAB_140002130:                
+140002130           MOV         RDX,qword ptr [RSP + local_98[0]+0x118]                                                             
+140002138           TEST        RDX,RDX                                                                                             
+14000213b           JZ          LAB_140002187                                                                                       
+14000213d           MOV         RCX,qword ptr [RSP + local_a8[0]+0x118]                                                             
+140002142           SHL         RDX,0x5                                                                                             
+140002146           MOV         R8D,0x8                                                                                             
+14000214c           CALL        thunk_FUN_14001a4b0                                                                                 
+140002151           JMP         LAB_140002187                                                                                       
+                LAB_140002153:                
+140002153           SHR         RDI,0x5                                                                                             
+140002157           ADD         RSI,0x8                                                                                             
+14000215b           JMP         LAB_140002169                                                                                       
+
+                LAB_140002160:                
+140002160           ADD         RSI,0x20                                                                                            
+140002164           DEC         RDI                                                                                                 
+140002167           JZ          LAB_140002130                                                                                       
+                LAB_140002169:                
+140002169           MOV         RDX,qword ptr [RSI + -0x8]                                                                          
+14000216d           TEST        RDX,RDX                                                                                             
+140002170           JZ          LAB_140002160                                                                                       
+140002172           MOV         RCX,qword ptr [RSI]                                                                                 
+140002175           MOV         R8D,0x1                                                                                             
+14000217b           CALL        thunk_FUN_14001a4b0                                                                                 
+140002180           JMP         LAB_140002160                                                                                       
+                LAB_140002182:                
+140002182           TEST        RAX,RAX                                                                                             
+140002185           JNZ         LAB_1400021d0                                                                                       
+                LAB_140002187:                
+140002187           MOV         EAX,0xa                                                                                             
+14000218c           LEA         RCX,[DAT_1400a3060]                                                                                 
+                LAB_140002193:                
+140002193           MOV         qword ptr [RSP + local_a8[0]+0x118],RCX=>DAT_1400a3060                                              
+140002198           MOV         qword ptr [RSP + local_a8[8]+0x118],RAX                                                             
+14000219d           LEA         RAX=>local_a8,[RSP + 0x70]                                                                          
+1400021a2           MOV         qword ptr [RSP + local_e8[0]+0x118],RAX                                                             
+1400021a7           LEA         RAX,[LAB_140002510]                                                                                 
+1400021ae           MOV         qword ptr [RSP + local_e8[8]+0x118],RAX=>LAB_140002510                                              
+1400021b3           LEA         RCX,[DAT_1400a306a]                                                                                 
+1400021ba           LEA         RDX=>local_e8,[RSP + 0x30]                                                                          
+1400021bf           CALL        FUN_14003f430                                                                                       
+1400021c4           MOV         ECX,0x2                                                                                             
+1400021c9           CALL        FUN_14003e840                                                                                       
+1400021ce           JMP         LAB_140002200                                                                                       
+                LAB_1400021d0:                
+1400021d0           MOV         RAX,qword ptr [RSP + local_88[8]+0x118]                                                             
+1400021d8           MOV         RCX,qword ptr [RAX + 0x8]                                                                           
+1400021dc           MOV         RAX,qword ptr [RAX + 0x10]                                                                          
+1400021e0           JMP         LAB_140002193                                                                                       
+                LAB_1400021e2:                
+1400021e2           MOV         ECX,0x4                                                                                             
+1400021e7           MOV         EDX,0x10                                                                                            
+1400021ec           CALL        FUN_14007fc9f                                                                                       
+1400021f1           JMP         LAB_140002200                                                                                       
+                LAB_1400021f3:                
+1400021f3           MOV         ECX,0x4                                                                                             
+1400021f8           MOV         RDX,R15                                                                                             
+1400021fb           CALL        FUN_14007fc9f                                                                                       
+                LAB_140002200:                
+140002200           UD2                                                                                                             

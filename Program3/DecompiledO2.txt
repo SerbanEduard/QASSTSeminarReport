@@ -1,0 +1,56 @@
+
+undefined8 FUN_140001f20(int param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  byte *_Str1;
+  int iVar1;
+  uint uVar2;
+  size_t sVar3;
+  undefined8 uVar4;
+  byte *pbVar5;
+  byte *pbVar6;
+  ulonglong uVar7;
+  char local_1d [5];
+  
+  FUN_140001590();
+  if (param_1 != 2) {
+    FUN_140001d90("Usage: %s KEY\n",*param_2,param_3,param_4);
+    return 2;
+  }
+  _Str1 = (byte *)param_2[1];
+  iVar1 = strcmp((char *)_Str1,"TEST-ABCD-2026");
+  if (iVar1 == 0) {
+LAB_14000200a:
+    puts("License accepted.");
+    uVar4 = 0;
+  }
+  else {
+    sVar3 = strlen((char *)_Str1);
+    if (sVar3 == 0xe) {
+      uVar7 = 0;
+      do {
+        if ((0x210UL >> (uVar7 & 0x3f) & 1) == 0) {
+          iVar1 = isalnum((uint)_Str1[uVar7]);
+          if (iVar1 == 0) goto LAB_140001f93;
+        }
+        else if (_Str1[uVar7] != 0x2d) goto LAB_140001f93;
+        uVar7 = uVar7 + 1;
+      } while (uVar7 != 0xe);
+      uVar2 = 7;
+      pbVar5 = _Str1;
+      do {
+        pbVar6 = pbVar5 + 1;
+        uVar2 = (uint)*pbVar5 + uVar2 * 0x1f;
+        pbVar5 = pbVar6;
+      } while (_Str1 + 9 != pbVar6);
+      FUN_140001df0(local_1d,5,&DAT_14000401f,(ulonglong)uVar2 % 10000);
+      iVar1 = strcmp((char *)(_Str1 + 10),local_1d);
+      if (iVar1 == 0) goto LAB_14000200a;
+    }
+LAB_140001f93:
+    puts("Invalid license key.");
+    uVar4 = 1;
+  }
+  return uVar4;
+}
+

@@ -1,0 +1,60 @@
+140001f10           PUSH        RSI                                                                                                 
+140001f11           PUSH        RBX                                                                                                 
+140001f12           SUB         RSP,0xb8                                                                                            
+140001f19           MOV         ESI,param_1                                                                                         
+140001f1b           MOV         RBX,param_2                                                                                         
+140001f1e           CALL        FUN_140001590                                                                                       
+140001f23           CMP         ESI,0x3                                                                                             
+140001f26           JNZ         LAB_140001fa5                                                                                       
+140001f28           MOV         RSI,qword ptr [RBX + 0x8]                                                                           
+140001f2c           LEA         param_2,[DAT_140003039]                                                                             
+140001f33           MOV         param_1,RSI                                                                                         
+140001f36           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcmp                                                            
+140001f3b           TEST        EAX,EAX                                                                                             
+140001f3d           JZ          LAB_140001fc8                                                                                       
+140001f43           LEA         param_2,[DAT_14000303e]                                                                             
+140001f4a           MOV         param_1,RSI                                                                                         
+140001f4d           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcmp                                                            
+140001f52           TEST        EAX,EAX                                                                                             
+140001f54           JZ          LAB_140001fbb                                                                                       
+140001f56           LEA         param_2,[s_error_140003043]                                                                         
+140001f5d           MOV         param_1,RSI                                                                                         
+140001f60           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcmp                                                            
+140001f65           TEST        EAX,EAX                                                                                             
+140001f67           JNZ         LAB_140001fd5                                                                                       
+140001f69           MOV         RAX,qword ptr [RBX + 0x10]                                                                          
+140001f6d           LEA         param_4,[s_ERROR_14000301a]                                                                         
+                LAB_140001f74:                
+140001f74           MOV         qword ptr [RSP + local_a8+0xc8],RAX                                                                 
+140001f79           MOV         param_2+0x4,0x80                                                                                    
+140001f7e           LEA         param_1=>local_98,[RSP + 0x30]                                                                      
+140001f83           LEA         param_3,[s_[%s]_%s_14000305c]                                                                       
+140001f8a           CALL        FUN_140001de0                                                                                       
+140001f8f           LEA         param_1=>local_98,[RSP + 0x30]                                                                      
+140001f94           CALL        FUN_140001d80                                                                                       
+140001f99           XOR         EAX,EAX                                                                                             
+                LAB_140001f9b:                
+140001f9b           ADD         RSP,0xb8                                                                                            
+140001fa2           POP         RBX                                                                                                 
+140001fa3           POP         RSI                                                                                                 
+140001fa4           RET                                                                                                             
+                LAB_140001fa5:                
+140001fa5           MOV         param_2,qword ptr [RBX]                                                                             
+140001fa8           LEA         param_1,[s_Usage:_%s_LEVEL_MESSAGE_140003020]                                                       
+140001faf           CALL        FUN_140001d80                                                                                       
+140001fb4           MOV         EAX,0x2                                                                                             
+140001fb9           JMP         LAB_140001f9b                                                                                       
+                LAB_140001fbb:                
+140001fbb           MOV         RAX,qword ptr [RBX + 0x10]                                                                          
+140001fbf           LEA         param_4,[DAT_140003015]                                                                             
+140001fc6           JMP         LAB_140001f74                                                                                       
+                LAB_140001fc8:                
+140001fc8           MOV         RAX,qword ptr [RBX + 0x10]                                                                          
+140001fcc           LEA         param_4,[DAT_140003010]                                                                             
+140001fd3           JMP         LAB_140001f74                                                                                       
+                LAB_140001fd5:                
+140001fd5           MOV         param_2,RSI                                                                                         
+140001fd8           LEA         param_1,[s_Unknown_level:_%s_140003049]                                                             
+140001fdf           CALL        FUN_140001d80                                                                                       
+140001fe4           MOV         EAX,0x1                                                                                             
+140001fe9           JMP         LAB_140001f9b                                                                                       

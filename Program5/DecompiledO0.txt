@@ -1,0 +1,82 @@
+
+void capitalize_words(byte *param_1)
+
+{
+  bool bVar1;
+  int iVar2;
+  byte *local_res8;
+  
+  bVar1 = true;
+  for (local_res8 = param_1; *local_res8 != 0; local_res8 = local_res8 + 1) {
+    iVar2 = isspace((uint)*local_res8);
+    if (iVar2 == 0) {
+      if (bVar1) {
+        iVar2 = toupper((uint)*local_res8);
+        *local_res8 = (byte)iVar2;
+        bVar1 = false;
+      }
+      else {
+        iVar2 = tolower((uint)*local_res8);
+        *local_res8 = (byte)iVar2;
+      }
+    }
+    else {
+      bVar1 = true;
+    }
+  }
+  return;
+}
+
+
+int count_vowels(char *param_1)
+
+{
+  char *pcVar1;
+  char *local_res8;
+  int local_c;
+  
+  local_c = 0;
+  for (local_res8 = param_1; *local_res8 != '\0'; local_res8 = local_res8 + 1) {
+    pcVar1 = strchr("aeiouAEIOU",(int)*local_res8);
+    if (pcVar1 != (char *)0x0) {
+      local_c = local_c + 1;
+    }
+  }
+  return local_c;
+}
+
+
+void print_badge(char *param_1)
+
+{
+  int param1;
+  byte local_18 [16];
+  
+  strcpy((char *)local_18,param_1);
+  capitalize_words(local_18);
+  puts("+--------------------+");
+  printf("| %-18s |\n",(char *)local_18);
+  param1 = count_vowels((char *)local_18);
+  printf("| vowels: %-10d |\n",param1);
+  puts("+--------------------+");
+  return;
+}
+
+
+int __cdecl main(int _Argc,char **_Argv,char **_Env)
+
+{
+  int iVar1;
+  
+  __main();
+  if (_Argc == 2) {
+    print_badge(_Argv[1]);
+    iVar1 = 0;
+  }
+  else {
+    printf("Usage: %s NAME\n",*_Argv);
+    iVar1 = 2;
+  }
+  return iVar1;
+}
+

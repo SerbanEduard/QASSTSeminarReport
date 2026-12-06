@@ -1,0 +1,53 @@
+140001ec0           PUSH        RSI                                                                             
+140001ec1           PUSH        RBX                                                                             
+140001ec2           SUB         RSP,0x28                                                                        
+140001ec6           MOV         EBX,param_1                                                                     
+140001ec8           MOV         RSI,param_2                                                                     
+140001ecb           CALL        FUN_140001590                                                                   
+140001ed0           CMP         EBX,0x2                                                                         
+140001ed3           JNZ         LAB_140001f48                                                                   
+140001ed5           LEA         param_1,[s_APP_PASSWORD_140003024]                                              
+140001edc           CALL        API-MS-WIN-CRT-ENVIRONMENT-L1-1-0.DLL::getenv                                   
+140001ee1           MOV         RBX,RAX                                                                         
+140001ee4           TEST        RAX,RAX                                                                         
+140001ee7           JZ          LAB_140001f5e                                                                   
+140001ee9           MOV         param_1,RAX                                                                     
+140001eec           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strlen                                        
+140001ef1           CMP         RAX,0x5                                                                         
+140001ef5           JBE         LAB_140001f5e                                                                   
+140001ef7           MOV         RSI,qword ptr [RSI + 0x8]                                                       
+140001efb           MOV         param_1,RSI                                                                     
+140001efe           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strlen                                        
+140001f03           CMP         RAX,0x5                                                                         
+140001f07           JBE         LAB_140001f2e                                                                   
+140001f09           MOV         param_2,RBX                                                                     
+140001f0c           MOV         param_3+0x4,0x6                                                                 
+140001f12           MOV         param_1,RSI                                                                     
+140001f15           CALL        API-MS-WIN-CRT-STRING-L1-1-0.DLL::strncmp                                       
+140001f1a           MOV         EBX,EAX                                                                         
+140001f1c           TEST        EAX,EAX                                                                         
+140001f1e           JNZ         LAB_140001f2e                                                                   
+140001f20           LEA         param_1,[s_Access_granted._14000304f]                                           
+140001f27           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                           
+140001f2c           JMP         LAB_140001f3f                                                                   
+                LAB_140001f2e:                
+140001f2e           LEA         param_1,[s_Access_denied._14000305f]                                            
+140001f35           MOV         EBX,0x1                                                                         
+140001f3a           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                           
+                LAB_140001f3f:                
+140001f3f           MOV         EAX,EBX                                                                         
+140001f41           ADD         RSP,0x28                                                                        
+140001f45           POP         RBX                                                                             
+140001f46           POP         RSI                                                                             
+140001f47           RET                                                                                         
+                LAB_140001f48:                
+140001f48           MOV         param_2,qword ptr [RSI]                                                         
+140001f4b           LEA         param_1,[s_Usage:_%s_PASSWORD_140003010]                                        
+140001f52           MOV         EBX,0x2                                                                         
+140001f57           CALL        FUN_140001d90                                                                   
+140001f5c           JMP         LAB_140001f3f                                                                   
+                LAB_140001f5e:                
+140001f5e           LEA         param_1,[s_Password_configuration_error._140003031]                             
+140001f65           MOV         EBX,0x3                                                                         
+140001f6a           CALL        API-MS-WIN-CRT-STDIO-L1-1-0.DLL::puts                                           
+140001f6f           JMP         LAB_140001f3f                                                                   

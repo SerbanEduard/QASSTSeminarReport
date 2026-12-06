@@ -1,0 +1,61 @@
+
+bool has_minimum_length(char *param_1)
+
+{
+  size_t sVar1;
+  
+  sVar1 = strlen(param_1);
+  return 5 < sVar1;
+}
+
+
+bool weak_password_match(char *param_1,char *param_2)
+
+{
+  bool bVar1;
+  int iVar2;
+  undefined7 extraout_var;
+  undefined7 extraout_var_00;
+  
+  bVar1 = has_minimum_length(param_1);
+  if (((int)CONCAT71(extraout_var,bVar1) == 0) ||
+     (bVar1 = has_minimum_length(param_2), (int)CONCAT71(extraout_var_00,bVar1) == 0)) {
+    return false;
+  }
+  iVar2 = strncmp(param_1,param_2,6);
+  return iVar2 == 0;
+}
+
+
+int __cdecl main(int _Argc,char **_Argv,char **_Env)
+
+{
+  bool bVar1;
+  int iVar2;
+  char *pcVar3;
+  undefined7 extraout_var;
+  undefined7 extraout_var_00;
+  
+  __main();
+  if (_Argc == 2) {
+    pcVar3 = getenv("APP_PASSWORD");
+    if ((pcVar3 != (char *)0x0) &&
+       (bVar1 = has_minimum_length(pcVar3), (int)CONCAT71(extraout_var,bVar1) != 0)) {
+      bVar1 = weak_password_match(_Argv[1],pcVar3);
+      if ((int)CONCAT71(extraout_var_00,bVar1) == 0) {
+        puts("Access denied.");
+        return 1;
+      }
+      puts("Access granted.");
+      return 0;
+    }
+    puts("Password configuration error.");
+    iVar2 = 3;
+  }
+  else {
+    printf("Usage: %s PASSWORD\n",*_Argv);
+    iVar2 = 2;
+  }
+  return iVar2;
+}
+

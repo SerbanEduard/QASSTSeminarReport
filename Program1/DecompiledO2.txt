@@ -1,0 +1,85 @@
+
+undefined8 FUN_140001ec0(int param_1,undefined8 *param_2,undefined8 param_3,undefined8 param_4)
+
+{
+  ulonglong uVar1;
+  byte bVar2;
+  uint uVar3;
+  ulonglong uVar4;
+  ulonglong *puVar5;
+  byte *pbVar6;
+  ulonglong uVar7;
+  ulonglong uVar8;
+  longlong lVar9;
+  longlong alStack_3f0 [92];
+  undefined8 uStack_110;
+  ulonglong local_e8 [2];
+  undefined1 auStack_d8 [16];
+  undefined1 auStack_c8 [16];
+  undefined1 auStack_b8 [168];
+  
+  uStack_110 = 0x140001ed3;
+  FUN_140001590();
+  uVar8 = 0;
+  do {
+    uVar7 = uVar8;
+    uVar3 = (int)uVar7 + 0x40;
+    *(undefined1 (*) [16])((longlong)local_e8 + uVar7) = (undefined1  [16])0x0;
+    *(undefined1 (*) [16])(auStack_d8 + uVar7) = (undefined1  [16])0x0;
+    *(undefined1 (*) [16])(auStack_c8 + uVar7) = (undefined1  [16])0x0;
+    *(undefined1 (*) [16])(auStack_b8 + uVar7) = (undefined1  [16])0x0;
+    uVar8 = (ulonglong)uVar3;
+  } while (uVar3 < 0xc0);
+  *(undefined1 (*) [16])((longlong)local_e8 + (ulonglong)uVar3) = (undefined1  [16])0x0;
+  if (param_1 != 2) {
+    uStack_110 = 0x140001ffc;
+    FUN_140001d80("Usage: %s TEXT\n",*param_2,uVar7,param_4);
+    return 2;
+  }
+  lVar9 = 0;
+  bVar2 = *(byte *)param_2[1];
+  pbVar6 = (byte *)param_2[1] + 1;
+  if (bVar2 != 0) {
+LAB_140001f5f:
+    do {
+      if ((byte)(bVar2 + 0xbf) < 0x1a) {
+        bVar2 = bVar2 + 0x20;
+      }
+      else if (0x19 < (byte)(bVar2 + 0x9f)) {
+        bVar2 = *pbVar6;
+        pbVar6 = pbVar6 + 1;
+        if (bVar2 == 0) break;
+        goto LAB_140001f5f;
+      }
+      lVar9 = lVar9 + 1;
+      alStack_3f0[bVar2] = alStack_3f0[bVar2] + 1;
+      bVar2 = *pbVar6;
+      pbVar6 = pbVar6 + 1;
+    } while (bVar2 != 0);
+    if (lVar9 != 0) {
+      puVar5 = local_e8;
+      uVar8 = 0xffffffff;
+      uVar7 = 0;
+      uVar4 = 0;
+      do {
+        uVar1 = *puVar5;
+        if (uVar7 < uVar1) {
+          uVar8 = uVar4 & 0xffffffff;
+          uVar7 = uVar1;
+        }
+        uVar4 = uVar4 + 1;
+        puVar5 = puVar5 + 1;
+      } while (uVar4 != 0x1a);
+      uStack_110 = 0x140001fca;
+      FUN_140001d80("Total letters: %zu\n",lVar9,uVar1,param_4);
+      uStack_110 = 0x140001fe1;
+      FUN_140001d80("Most frequent letter: %c (%zu occurrences)\n",(ulonglong)((int)uVar8 + 0x61),
+                    local_e8[(int)uVar8],param_4);
+      return 0;
+    }
+  }
+  uStack_110 = 0x14000200f;
+  puts("No letters found.");
+  return 0;
+}
+
